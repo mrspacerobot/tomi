@@ -21,3 +21,13 @@ struct StackedAmountRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard {
+            StackedAmountRow(name: line.food.name, amount: RecipeAmountFormat.text(for: line.amount), toBuy: true)
+        }
+        .padding()
+        .background { ShowStage() }
+    }
+}

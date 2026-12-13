@@ -16,3 +16,11 @@ struct PinnedActionFade: View {
         .accessibilityHidden(true)
     }
 }
+
+#Preview("Morning") {
+    PinnedActionFade().frame(height: ShowSize.tabHeight).background { ShowStage() }.preferredColorScheme(.light)
+}
+
+#Preview("Evening") {
+    PinnedActionFade().frame(height: ShowSize.tabHeight).background { ShowStage() }.preferredColorScheme(.dark)
+}

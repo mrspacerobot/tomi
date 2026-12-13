@@ -16,3 +16,11 @@ struct RecipeMetaLine: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        RecipeMetaLine(suggestion: suggestion)
+            .padding()
+            .background { ShowStage() }
+    }
+}

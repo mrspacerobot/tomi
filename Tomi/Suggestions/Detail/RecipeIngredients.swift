@@ -15,3 +15,11 @@ struct RecipeIngredients: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        ShowCard { RecipeIngredients(suggestion: suggestion) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

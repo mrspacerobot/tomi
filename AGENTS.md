@@ -54,7 +54,7 @@ One build runs against three backends, chosen when it launches:
 - **Use the generated symbols:** `Text(.welcomeTitle)`, `Text(.welcomeSubtitle(12, 4))`. They are compile-checked, so a renamed or missing key breaks the build instead of shipping blank.
 - **Every key has a comment** telling a translator where it appears and what the placeholders are.
 - **Never build sentences by joining pieces.** Use one key with placeholders. Use the catalog's plural variations for counts.
-- **Format numbers, dates, durations, temperatures and quantities with formatters** (`Measurement`, `Duration`, `.formatted()`), never by hand. Metric or cups comes from the cook's setting.
+- **Format numbers, dates, durations, temperatures and quantities with formatters** (`Measurement`, `Duration`, `.formatted()`), never by hand. Metric or cups comes from the cook's setting. The one exception is a fraction a cook reads (½ lemon, ¼ tsp): Foundation has no format for it, so `CountFormat` writes the Unicode fraction after Foundation's whole number, for counts, spoons and cups only.
 - **Casing is styling.** Store "Chez Tomi", apply `.textCase(.uppercase)`.
 - **Changing wording must never need a code change.** If you find yourself editing Swift to fix a typo, the text is in the wrong place.
 - Copy rules: Tomi's voice is warm, short and plain. Use a plain hyphen, never the em dash.

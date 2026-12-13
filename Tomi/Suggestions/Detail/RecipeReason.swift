@@ -14,3 +14,11 @@ struct RecipeReason: View {
         }
     }
 }
+
+#Preview {
+    if let reason = PreviewSuggestion.make()?.reason {
+        RecipeReason(reason: reason)
+            .padding()
+            .background { ShowStage() }
+    }
+}

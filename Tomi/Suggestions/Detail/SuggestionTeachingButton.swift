@@ -16,3 +16,11 @@ struct SuggestionTeachingButton: View {
         .accessibilityIdentifier("cooking-introduction-open")
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        SuggestionTeachingButton(suggestion: suggestion, path: .constant([]))
+            .padding()
+            .background { ShowStage() }
+    }
+}

@@ -20,3 +20,13 @@ struct LeaderAmountRow: View {
         }
     }
 }
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard {
+            LeaderAmountRow(name: line.food.name, amount: RecipeAmountFormat.text(for: line.amount), toBuy: true)
+        }
+        .padding()
+        .background { ShowStage() }
+    }
+}

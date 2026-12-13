@@ -17,3 +17,11 @@ struct SuggestionTeachingAction: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        Color.clear
+            .safeAreaInset(edge: .bottom) { SuggestionTeachingAction(suggestion: suggestion, path: .constant([])) }
+            .background { ShowStage() }
+    }
+}

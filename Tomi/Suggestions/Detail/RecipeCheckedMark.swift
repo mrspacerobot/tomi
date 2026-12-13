@@ -16,3 +16,11 @@ struct RecipeCheckedMark: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        RecipeCheckedMark(checked: suggestion.checked, options: LibraryOptions())
+            .padding()
+            .background { ShowStage() }
+    }
+}

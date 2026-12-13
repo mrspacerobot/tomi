@@ -21,3 +21,11 @@ struct RecipeDetailHeader: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        RecipeDetailHeader(suggestion: suggestion, options: LibraryOptions())
+            .padding()
+            .background { ShowStage() }
+    }
+}

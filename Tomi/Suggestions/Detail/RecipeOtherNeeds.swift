@@ -19,3 +19,11 @@ struct RecipeOtherNeeds: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        ShowCard { RecipeOtherNeeds(suggestion: suggestion) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

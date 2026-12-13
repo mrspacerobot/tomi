@@ -23,3 +23,11 @@ struct RecipeChangesNote: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        RecipeChangesNote(changes: suggestion.changes)
+            .padding()
+            .background { ShowStage() }
+    }
+}

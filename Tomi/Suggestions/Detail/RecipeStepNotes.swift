@@ -18,3 +18,11 @@ struct RecipeStepNotes: View {
         }
     }
 }
+
+#Preview {
+    if let step = PreviewSuggestion.make()?.recipe.steps.last {
+        ShowCard { RecipeStepNotes(step: step) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

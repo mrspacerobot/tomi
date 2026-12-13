@@ -18,3 +18,11 @@ struct AmountRow: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard { AmountRow(name: line.food.name, amount: RecipeAmountFormat.text(for: line.amount), toBuy: true) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

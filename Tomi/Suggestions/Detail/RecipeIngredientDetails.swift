@@ -12,3 +12,11 @@ struct RecipeIngredientDetails: View {
         }
     }
 }
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard { RecipeIngredientDetails(forms: line.forms) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

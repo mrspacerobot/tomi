@@ -7,3 +7,9 @@ struct ToBuyTag: View {
             .fixedSize()
     }
 }
+
+#Preview {
+    ShowCard { ToBuyTag() }
+        .padding()
+        .background { ShowStage() }
+}

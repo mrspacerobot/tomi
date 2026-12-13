@@ -23,3 +23,11 @@ struct RecipeStepRow: View {
         .accessibilityIdentifier("suggestion-step-\(step.number)")
     }
 }
+
+#Preview {
+    if let step = PreviewSuggestion.make()?.recipe.steps.first {
+        ShowCard { RecipeStepRow(step: step) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

@@ -16,3 +16,11 @@ struct RecipeStepTime: View {
         }
     }
 }
+
+#Preview {
+    if let step = PreviewSuggestion.make()?.recipe.steps.first {
+        ShowCard { RecipeStepTime(step: step) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

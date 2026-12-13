@@ -16,3 +16,11 @@ struct RecipeMethod: View {
         }
     }
 }
+
+#Preview {
+    if let suggestion = PreviewSuggestion.make() {
+        ShowCard { RecipeMethod(steps: suggestion.recipe.steps) }
+            .padding()
+            .background { ShowStage() }
+    }
+}

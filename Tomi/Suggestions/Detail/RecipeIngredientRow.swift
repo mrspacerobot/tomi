@@ -19,3 +19,11 @@ struct RecipeIngredientRow: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard { RecipeIngredientRow(line: line, toBuy: true) }
+            .padding()
+            .background { ShowStage() }
+    }
+}
