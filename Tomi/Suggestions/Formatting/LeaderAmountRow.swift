@@ -4,19 +4,19 @@ import SwiftUI
 struct LeaderAmountRow: View {
     let name: String
     let amount: String?
+    let toBuy: Bool
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
             Text(verbatim: name)
-                .textStyle(.showBodyStrong)
+                .textStyle(.showText)
                 .fixedSize(horizontal: true, vertical: false)
+            if toBuy {
+                ToBuyTag()
+            }
             if let amount {
-                DottedLeader()
-                Text(verbatim: amount)
-                    .textStyle(.showMeta)
-                    .fixedSize(horizontal: true, vertical: false)
+                LeaderAmount(amount: amount)
             }
         }
     }
-
 }

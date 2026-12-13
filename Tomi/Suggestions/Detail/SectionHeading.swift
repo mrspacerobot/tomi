@@ -12,7 +12,7 @@ struct SectionHeading: View {
 }
 
 #Preview {
-    ShowCard { SectionHeading(words: .suggestionRecipeTitle) }
+    ShowCard { SectionHeading(words: .cookingYouWillUse) }
         .padding()
         .background { ShowStage() }
 }

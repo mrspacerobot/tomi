@@ -2953,6 +2953,54 @@
         }
       }
     },
+    "suggestion.detail.meta": {
+      "comment": "Line under the dish's name on its recipe. First the technique's name, then the level's name, both from the server, then how much the recipe makes (\"Makes 2 servings\").",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "suggestion.detail.meta.short": {
+      "comment": "Line under the dish's name on its recipe when the app cannot word how much it makes. The technique's name, then the level's name, both from the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "suggestion.toBuy": {
+      "comment": "Tag on an ingredient of the recipe that the cook still has to buy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To buy"
+          }
+        }
+      }
+    },
+    "suggestion.method.title": {
+      "comment": "Heading of the numbered steps of the recipe, as a cookbook names them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method"
+          }
+        }
+      }
+    },
     "suggestion.swap": {
       "comment": "A swap Tomi made to the dish. First the ingredient put in, then the one taken out, both named by the server.",
       "extractionState": "manual",
@@ -3553,18 +3601,6 @@
         }
       }
     },
-    "suggestion.recipe.title": {
-      "comment": "Heading of the recipe on a dish on suggestion: the recipe already adapted for this cook. Shown in capitals by the design.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your recipe"
-          }
-        }
-      }
-    },
     "suggestion.recipe.yield.servings": {
       "comment": "Under the heading of the recipe: how many servings its amounts make. The placeholder is the count.",
       "extractionState": "manual",
@@ -3609,18 +3645,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "What changed for you"
-          }
-        }
-      }
-    },
-    "suggestion.changes.none": {
-      "comment": "Under the changes heading when the recipe needed no swap and no part left out for this cook.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing had to change for you."
           }
         }
       }
@@ -3729,6 +3753,18 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "suggestion.amount.fraction": {
+      "comment": "An amount of a spoon or a cup with a fraction, such as a quarter teaspoon. First the number with its fraction, then the unit's symbol from the system.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
           }
         }
       }

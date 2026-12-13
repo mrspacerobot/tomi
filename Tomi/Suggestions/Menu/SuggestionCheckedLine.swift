@@ -5,6 +5,8 @@ import TomiCore
 struct SuggestionCheckedLine: View {
     let checked: CheckedRestrictions
     let options: LibraryOptions
+    /// Green on a card; the recipe sets it on the stage in the stage's ink.
+    var color: ColorRole = .showChecked
 
     var body: some View {
         let names = options.names(checkedFor: checked)
@@ -15,7 +17,7 @@ struct SuggestionCheckedLine: View {
                 Text(.suggestionChecked(names.formatted(.list(type: .and))))
             }
         }
-        .textStyle(.showMeta, color: .showChecked)
+        .textStyle(.showMeta, color: color)
         .accessibilityIdentifier("suggestion-checked")
     }
 }

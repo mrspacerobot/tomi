@@ -26,4 +26,6 @@ nonisolated enum ShowSize {
     static let tabHighlightHeight: CGFloat = 49
     static let tabIcon: CGFloat = 30
     static let backIcon: CGFloat = 20
+    /// The margin a recipe step's number stands in, wide enough for two digits.
+    static let stepNumberWidth: CGFloat = 26
 }

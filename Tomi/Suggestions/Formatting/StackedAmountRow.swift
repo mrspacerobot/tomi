@@ -4,17 +4,20 @@ import SwiftUI
 struct StackedAmountRow: View {
     let name: String
     let amount: String?
+    let toBuy: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xxSmall) {
             Text(verbatim: name)
-                .textStyle(.showBodyStrong)
+                .textStyle(.showText)
             if let amount {
                 Text(verbatim: amount)
-                    .textStyle(.showMeta)
+                    .textStyle(.showText)
+            }
+            if toBuy {
+                ToBuyTag()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-
 }

@@ -1,21 +1,24 @@
 import SwiftUI
 import TomiCore
 
-/// One step of the recipe: its number, its text as the server wrote it, and its time, heat and safety points.
+/// One step of the recipe: its number in the margin, its text as the server wrote it, and its time, heat and safety
+/// points. VoiceOver reads "Step 1" before the text.
 struct RecipeStepRow: View {
     let step: AdaptedStep
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxSmall) {
-            Text(.playerStep(step.number))
-                .textStyle(.showLabel, color: .showMuted)
-                .textCase(.uppercase)
-            Text(verbatim: step.text)
-                .textStyle(.showText)
-            RecipeStepNotes(step: step)
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+            Text(step.number, format: .number)
+                .textStyle(.cardTitle, color: .showRed)
+                .frame(minWidth: ShowSize.stepNumberWidth, alignment: .leading)
+                .accessibilityLabel(Text(.playerStep(step.number)))
+            VStack(alignment: .leading, spacing: Spacing.xxSmall) {
+                Text(verbatim: step.text)
+                    .textStyle(.showText)
+                RecipeStepNotes(step: step)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, Spacing.xSmall)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("suggestion-step-\(step.number)")
     }

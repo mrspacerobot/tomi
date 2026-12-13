@@ -1,20 +1,19 @@
 import SwiftUI
 import TomiCore
 
-/// Opens introduction only when teaching exactly matches the checked adapted recipe.
+/// Opens introduction only when teaching exactly matches the checked adapted recipe. Pinned under the recipe, with the
+/// recipe fading into the stage behind it, so it is in reach of a thumb wherever the cook has scrolled.
 struct SuggestionTeachingAction: View {
     let suggestion: Suggestion
     @Binding var path: [HomeRoute]
 
     var body: some View {
         if suggestion.canOfferTeaching {
-            Button {
-                path.append(.introduction(suggestion))
-            } label: {
-                Text(.cookingIntroductionOpen).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(ShowPrimaryButtonStyle())
-            .accessibilityIdentifier("cooking-introduction-open")
+            SuggestionTeachingButton(suggestion: suggestion, path: $path)
+                .padding(.horizontal, ShowSize.edge)
+                .padding(.top, ShowSize.rowGap)
+                .padding(.bottom, ShowSize.gap)
+                .background { PinnedActionFade() }
         }
     }
 }

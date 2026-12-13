@@ -48,6 +48,8 @@ final class CookingShowFridgeUITests: XCTestCase {
         recipe.tap()
         XCTAssertTrue(app.element("suggestion-yield").waitForExistence(timeout: 5))
         capture("fridge-recipe-\(appearance)", in: app)
+        app.scroll(to: app.element("suggestion-step-1"))
+        capture("fridge-recipe-method-\(appearance)", in: app)
     }
 
     @MainActor private func visitEmpty(appearance: String) {

@@ -24,8 +24,8 @@ final class SuggestionsUITests: XCTestCase {
         let app = findTonightsMenu()
         openSuggestion(app, at: 0)
         XCTAssertTrue(app.element("suggestion-yield").waitForExistence(timeout: 5))
-        scroll(app, to: app.element("suggestion-step-1"))
-        scroll(app, to: app.element("suggestion-swap"))
+        app.scroll(to: app.element("suggestion-swap"))
+        app.scroll(to: app.element("suggestion-step-1"))
         XCTAssertFalse(app.element("suggestion-original").exists)
     }
 
@@ -33,7 +33,7 @@ final class SuggestionsUITests: XCTestCase {
     func testASwapShowsTheStandInInTheStepsAndInWhatChanged() {
         let app = findTonightsMenu()
         openSuggestion(app, at: 0)
-        scroll(app, to: app.element("suggestion-swap"))
+        app.scroll(to: app.element("suggestion-swap"))
         let words = app.element("suggestion-swap").label.components(separatedBy: Self.insteadOf)
         XCTAssertEqual(words.count, 2)
         XCTAssertTrue(stepLabels(app).contains { $0.localizedCaseInsensitiveContains(words[0]) })
@@ -44,7 +44,7 @@ final class SuggestionsUITests: XCTestCase {
     func testALeftOutPartShowsInWhatChangedAndItsStepIsAbsent() {
         let app = findTonightsMenu()
         openSuggestion(app, at: 1)
-        scroll(app, to: app.element("suggestion-left-out"))
+        app.scroll(to: app.element("suggestion-left-out"))
         let name = app.element("suggestion-left-out").label.components(separatedBy: ": ").last ?? ""
         XCTAssertFalse(name.isEmpty)
         XCTAssertFalse(stepLabels(app).isEmpty)
@@ -62,15 +62,8 @@ final class SuggestionsUITests: XCTestCase {
     @MainActor private func openSuggestion(_ app: XCUIApplication, at position: Int) {
         let buttons = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'suggestion-open-'"))
         XCTAssertTrue(buttons.firstMatch.waitForExistence(timeout: 5))
-        scroll(app, to: buttons.element(boundBy: position))
+        app.scroll(to: buttons.element(boundBy: position))
         buttons.element(boundBy: position).tap()
-    }
-
-    @MainActor private func scroll(_ app: XCUIApplication, to element: XCUIElement) {
-        for _ in 0..<8 where !element.exists || !element.isHittable {
-            app.swipeUp()
-        }
-        XCTAssertTrue(element.waitForExistence(timeout: 5))
     }
 
     /// Opens the fridge scan, types instead of taking a photo, and asks for tonight's special.
