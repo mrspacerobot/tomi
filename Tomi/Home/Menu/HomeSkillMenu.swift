@@ -23,11 +23,7 @@ struct HomeSkillMenu: View {
     }
 
     private var courses: [HomeCourseProgress] {
-        let menu = HomeMenuProgress.make(options: options, skills: skills).courses
-        guard let focus, let season = menu.first(where: { $0.skills.contains(where: { $0.id == focus }) }) else {
-            return menu
-        }
-        return [season]
+        HomeMenuProgress.make(options: options, skills: skills).focused(on: focus)
     }
 }
 
