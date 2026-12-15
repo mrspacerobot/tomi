@@ -7,17 +7,13 @@ struct TypedItemTextField: View {
 
     var body: some View {
         ShowCard {
-            TextField(text: $text, prompt: prompt) { Text(look.prompt) }
+            TextField(text: $text, prompt: .showPrompt(look.prompt)) { Text(look.prompt) }
                 .textStyle(.showBody)
                 .frame(minHeight: TouchTarget.minimum)
                 .contentShape(.interaction, Rectangle())
                 .onSubmit(submit)
                 .accessibilityIdentifier(look.identifierPrefix + "-type")
         }
-    }
-
-    private var prompt: Text {
-        Text(look.prompt).foregroundStyle(ColorRole.showMuted.color)
     }
 }
 

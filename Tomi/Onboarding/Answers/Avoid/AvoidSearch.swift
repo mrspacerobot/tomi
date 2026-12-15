@@ -9,14 +9,7 @@ struct AvoidSearch: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: ShowSize.gap) {
-            ShowCard {
-                TextField(text: $query) { Text(.openingAvoidSearch) }
-                    .textStyle(.showBody)
-                    .frame(minHeight: TouchTarget.minimum)
-                    .contentShape(.interaction, Rectangle())
-                    .focused($editing)
-                    .accessibilityIdentifier("avoid-search")
-            }
+            AvoidSearchField(query: $query, editing: $editing)
             AvoidSearchResults(query: query, options: draft.options, add: add)
         }
     }
@@ -26,7 +19,6 @@ struct AvoidSearch: View {
         query = ""
         editing = false
     }
-
 }
 
 #Preview { AvoidSearch(draft: .preview()).padding().background { ShowStage() } }

@@ -7,10 +7,12 @@ struct EmailPasswordField: View {
 
     var body: some View {
         ShowEmailField(title: .authPasswordPrompt, failed: failed) {
-            SecureField(text: $password) { Text(.authPasswordPrompt) }
-                .textContentType(.password)
-                .focused(editing, equals: .password)
-                .accessibilityIdentifier("auth-password")
+            SecureField(text: $password, prompt: .showPrompt(.authPasswordPrompt)) {
+                Text(.authPasswordPrompt)
+            }
+            .textContentType(.password)
+            .focused(editing, equals: .password)
+            .accessibilityIdentifier("auth-password")
         }
     }
 }

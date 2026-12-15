@@ -6,7 +6,7 @@ struct EmailAddressField: View {
 
     var body: some View {
         ShowEmailField(title: .authEmailPrompt) {
-            TextField(text: $email) { Text(.authEmailPrompt) }
+            TextField(text: $email, prompt: .showPrompt(.authEmailPrompt)) { Text(.authEmailPrompt) }
                 .keyboardType(.emailAddress)
                 .textContentType(.emailAddress)
                 .textInputAutocapitalization(.never)
