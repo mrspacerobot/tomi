@@ -27,17 +27,12 @@ final class AppearanceUITests: XCTestCase {
         prepareAppearance()
         let app = XCUIApplication.launched(XCUIApplication.returningCook + ["--store-in-memory"])
 
-        dismissAppleAccountVerificationIfNeeded()
+        app.dismissSystemSheet(timeout: 1)
         XCTAssertTrue(app.staticTexts["home-title"].waitForExistence(timeout: 5))
         showAppearance(appearance, in: app)
         return app.screenshot().groundBrightness
     }
 
-    @MainActor private func dismissAppleAccountVerificationIfNeeded() {
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let notNow = springboard.buttons["Not Now"]
-        if notNow.waitForExistence(timeout: 1) { notNow.tap() }
-    }
     @MainActor private func prepareAppearance() {
         let original = XCUIDevice.shared.appearance
         XCUIDevice.shared.appearance = .light

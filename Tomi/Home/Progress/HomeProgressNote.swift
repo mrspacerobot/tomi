@@ -6,12 +6,12 @@ struct HomeProgressNote: View {
     let note: ProgressNote
 
     var body: some View {
-        Text(words)
-            .textStyle(.description)
-            .foregroundStyle(ColorRole.inkFaded.color)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity)
-            .accessibilityIdentifier("home-progress-note")
+        ShowCard {
+            VStack(alignment: .leading, spacing: ShowSize.gap) {
+                ShowFlag(.offAirBadge).accessibilityIdentifier("off-air-badge")
+                Text(words).textStyle(.showText).accessibilityIdentifier("home-progress-note")
+            }
+        }
     }
 
     private var words: LocalizedStringResource {
@@ -31,5 +31,5 @@ struct HomeProgressNote: View {
         HomeProgressNote(note: .thisWeekWhenOnline)
     }
     .padding()
-    .background(ColorRole.paper.color)
+    .background { ShowStage() }
 }

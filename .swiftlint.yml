@@ -57,6 +57,12 @@ custom_rules:
     regex: '\b(Text|Button|Label|Toggle|Picker|Section|TextField|SecureField|Link|Menu|navigationTitle|accessibilityLabel|accessibilityHint|accessibilityValue|alert|confirmationDialog)\(\s*"|String\(localized:\s*"'
     message: "Put user-facing text in Localizable.xcstrings and use its generated symbol."
     severity: error
+  field_prompt:
+    name: "Text field without a show prompt"
+    included: "Tomi/.*\\.swift"
+    regex: '\b(TextField|SecureField)\((text|value):\s*\$[\w.]+(,\s*format:[^)]*)?\)'
+    message: "Give the field `prompt: .showPrompt(...)`: the system placeholder colour is unreadable on a show card in dark."
+    severity: error
   no_ambient_clock:
     name: "No ambient clock, calendar or locale in the rules package"
     included: "Packages/TomiCore/Sources/.*\\.swift"

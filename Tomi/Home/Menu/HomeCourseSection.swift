@@ -7,11 +7,12 @@ struct HomeCourseSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             HomeCourseHeading(course: course)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("home-course-" + course.id.rawValue)
             ForEach(course.skills) { skill in
                 HomeSkillRow(skill: skill)
             }
         }
-        .accessibilityIdentifier("home-course-" + course.id.rawValue)
     }
 }
 
@@ -19,6 +20,6 @@ struct HomeCourseSection: View {
     if let course = HomeMenuPreviewData.menu?.courses.first {
         HomeCourseSection(course: course)
             .padding()
-            .background(ColorRole.paper.color)
+            .background { ShowStage() }
     }
 }

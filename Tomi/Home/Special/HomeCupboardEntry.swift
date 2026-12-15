@@ -11,7 +11,7 @@ struct HomeCupboardEntry: View {
             path.append(.question(.cupboard))
         } label: {
             Text(cupboardSummary)
-                .textStyle(.description)
+                .textStyle(.showBody, color: .showRed)
         }
         .buttonStyle(.plain)
         .frame(minHeight: TouchTarget.minimum)
@@ -28,5 +28,5 @@ struct HomeCupboardEntry: View {
 #Preview {
     HomeSpecialCard(path: .constant([]), profile: CookProfile(), options: nil)
         .padding()
-        .background(ColorRole.paper.color)
+        .background { ShowStage() }
 }

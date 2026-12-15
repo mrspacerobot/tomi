@@ -20,5 +20,5 @@ struct CompanionSlot: View {
 
 #Preview {
     CompanionSlot(state: .idle, side: MascotSize.companionWelcome)
-        .background(ColorRole.paper.color)
+        .background { ShowStage() }
 }

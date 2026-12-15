@@ -6,7 +6,7 @@ struct CompanionFigure: View {
     let pose: CompanionPose
 
     var body: some View {
-        let drawing = CompanionDrawing(pose: pose, palette: .tokens)
+        let drawing = CompanionDrawing(pose: pose, palette: .cookingShow)
         CompanionOverflowLayout {
             Canvas { context, size in
                 drawing.draw(in: context, size: size)
@@ -18,5 +18,5 @@ struct CompanionFigure: View {
 #Preview {
     CompanionFigure(pose: CompanionState.thinking.stillPose)
         .frame(width: MascotSize.companion, height: MascotSize.companion)
-        .background(ColorRole.paper.color)
+        .background { ShowStage() }
 }

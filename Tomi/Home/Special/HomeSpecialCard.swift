@@ -7,10 +7,12 @@ struct HomeSpecialCard: View {
     let options: LibraryOptions?
 
     var body: some View {
-        DoubleRuledBox(flag: .homeSpecialFlag) {
-            HomeSpecialCopy()
-            HomeSpecialActions(path: $path)
-            HomeCupboardEntry(path: $path, profile: profile, options: options)
+        ShowCard {
+            VStack(alignment: .leading, spacing: ShowSize.gap) {
+                HomeSpecialCopy()
+                HomeSpecialActions(path: $path)
+                HomeCupboardEntry(path: $path, profile: profile, options: options)
+            }
         }
     }
 }
@@ -18,5 +20,5 @@ struct HomeSpecialCard: View {
 #Preview {
     HomeSpecialCard(path: .constant([]), profile: CookProfile(), options: nil)
         .padding()
-        .background(ColorRole.paper.color)
+        .background { ShowStage() }
 }

@@ -4,6 +4,8 @@ import Foundation
 /// a cook never does, so a plain launch talks to the deployed server.
 nonisolated struct BackendLaunchOptions: Equatable {
     /// Run against the in-memory fake server and fake sign-in, with a fixed photo instead of the camera.
+    static let fakeOptionsUnavailableArgument = "--fake-options-unavailable"
+    static let fakeRejectsPasswordArgument = "--fake-rejects-password"
     static let fakeBackendArgument = "--fake-backend"
     /// Show Apple’s native button over fake services to test its real layout.
     static let appleSignInButtonArgument = "--apple-sign-in-button"
@@ -11,6 +13,7 @@ nonisolated struct BackendLaunchOptions: Equatable {
     static let localBackendArgument = "--local-backend"
     /// The fake server suggests nothing tonight, as the real one does before the cook has reached a lesson's level.
     static let fakeNoSuggestionsArgument = "--fake-no-suggestions"
+    static let fakeSlowScanArgument = "--fake-slow-scan"
     static let fakeGuidedArgument = "--fake-guided-cooking"
     /// The fake server's progress is that of a new cook, as it is without an argument.
     static let fakeProgressNewCookArgument = "--fake-progress-new-cook"
@@ -28,6 +31,7 @@ nonisolated struct BackendLaunchOptions: Equatable {
     /// The fake server's suggestions carry a dish photo, served from the app bundle (`FakeDishPhoto`).
     static let fakeDishPhotosArgument = "--fake-dish-photos"
 
+    let fakeRejectsPassword: Bool
     let usesFake: Bool
     let showsAppleSignInButton: Bool
     let usesLocalAPI: Bool
@@ -39,6 +43,7 @@ nonisolated struct BackendLaunchOptions: Equatable {
     let quiz: FakeQuizOptions
 
     init(arguments: [String]) {
+        fakeRejectsPassword = arguments.contains(Self.fakeRejectsPasswordArgument)
         usesFake = arguments.contains(Self.fakeBackendArgument)
         showsAppleSignInButton = arguments.contains(Self.appleSignInButtonArgument)
         usesLocalAPI = arguments.contains(Self.localBackendArgument)

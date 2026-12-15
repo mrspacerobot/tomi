@@ -4,18 +4,29 @@ import SwiftUI
 struct LeaderAmountRow: View {
     let name: String
     let amount: String?
+    let toBuy: Bool
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
             Text(verbatim: name)
-                .textStyle(.dish)
-                .lineLimit(1)
+                .textStyle(.showText)
+                .fixedSize(horizontal: true, vertical: false)
+            if toBuy {
+                ToBuyTag()
+            }
             if let amount {
-                DottedLeader()
-                Text(verbatim: amount)
-                    .textStyle(.status)
-                    .lineLimit(1)
+                LeaderAmount(amount: amount)
             }
         }
+    }
+}
+
+#Preview {
+    if let line = PreviewSuggestion.make()?.recipe.ingredients.first {
+        ShowCard {
+            LeaderAmountRow(name: line.food.name, amount: RecipeAmountFormat.text(for: line.amount), toBuy: true)
+        }
+        .padding()
+        .background { ShowStage() }
     }
 }

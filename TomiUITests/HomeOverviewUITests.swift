@@ -25,7 +25,7 @@ final class HomeOverviewUITests: XCTestCase {
     @MainActor func testLargestTextKeepsTheMenuAndTypingReachable() {
         let app = launch(appearance: "dark", extra: GalleryLayoutUITests.largestTextSize)
         capture(app, name: "home-largest-top-dark")
-        scrollTo(app.buttons["home-type"], in: app)
+        app.scroll(to: app.buttons["home-type"])
         capture(app, name: "home-largest-actions-dark")
         app.buttons["home-type"].tap()
         XCTAssertTrue(app.buttons["confirm-find"].waitForExistence(timeout: 5))
@@ -56,14 +56,6 @@ final class HomeOverviewUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(settings.frame.width, 44)
         XCTAssertGreaterThanOrEqual(settings.frame.height, 44)
         XCTAssertLessThan(settings.frame.width, app.frame.width / 3)
-    }
-
-    @MainActor private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0..<8 {
-            if element.isHittable { return }
-            app.swipeUp()
-        }
-        XCTAssertTrue(element.isHittable)
     }
 
     @MainActor private func capture(_ app: XCUIApplication, name: String) {

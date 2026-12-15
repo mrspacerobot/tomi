@@ -8,11 +8,11 @@ struct HomeProgressSection: View {
 
     var body: some View {
         VStack(spacing: Spacing.small) {
-            if let snapshot = shown.snapshot {
-                HomeProgressStrip(snapshot: snapshot, showsThisWeek: shown.showsThisWeek)
-            }
             if let note = shown.note {
                 HomeProgressNote(note: note)
+            }
+            if let snapshot = shown.snapshot {
+                HomeProgressStrip(snapshot: snapshot, showsThisWeek: shown.showsThisWeek)
             }
         }
     }
@@ -22,13 +22,13 @@ struct HomeProgressSection: View {
     if let shown = ShownProgress.previewOffline() {
         HomeProgressSection(shown: shown)
             .padding()
-            .background(ColorRole.paper.color)
+            .background { ShowStage() }
     }
 }
 
 #Preview("No snapshot yet, largest text") {
     HomeProgressSection(shown: .previewWithoutSnapshot())
         .padding()
-        .background(ColorRole.paper.color)
+        .background { ShowStage() }
         .dynamicTypeSize(.accessibility5)
 }

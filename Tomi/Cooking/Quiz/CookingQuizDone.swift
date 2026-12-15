@@ -6,11 +6,12 @@ struct CookingQuizDone: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xLarge) {
-            Text(.cookingQuizDoneTitle)
-                .textStyle(.displayM)
-                .accessibilityAddTraits(.isHeader)
+            ShowMarquee(title: .showtimeWrap)
                 .accessibilityIdentifier("cooking-quiz-done")
-            Text(.cookingQuizDoneMessage).textStyle(.body)
+            TomiMascot(mood: .celebrating)
+                .frame(width: MascotSize.welcome, height: MascotSize.welcome)
+                .accessibilityHidden(true)
+            Text(.cookingQuizDoneMessage).textStyle(.showLede)
             CookingReturnButton(path: $path, words: .cookingStepsFinish, identifier: "cooking-quiz-finish")
         }
         .padding(Spacing.screenMargin)
@@ -19,5 +20,5 @@ struct CookingQuizDone: View {
 
 #Preview {
     @Previewable @State var path: [HomeRoute] = []
-    CookingQuizDone(path: $path).background(ColorRole.paper.color)
+    CookingQuizDone(path: $path).background { ShowStage() }
 }

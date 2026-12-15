@@ -28,7 +28,8 @@ actor FakeTomiAPI: TomiAPI {
     }
 
     func options() async throws -> LibraryOptions {
-        data.options
+        if configuration.optionsUnavailable { throw BackendError.unreachable }
+        return data.options
     }
 
     func profile() async throws -> ProfileEnvelope {
@@ -57,6 +58,7 @@ actor FakeTomiAPI: TomiAPI {
     }
 
     func scan(jpeg: Data) async throws -> ScanResult {
+        if configuration.slowScan { try await Task.sleep(for: .seconds(10)) }
         releasePendingProfile()
         return data.scan()
     }
