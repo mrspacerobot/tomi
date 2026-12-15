@@ -18,6 +18,14 @@ import Testing
         #expect(menu.focused(on: nil).map(\.id) == ["basics", "sauces"])
     }
 
+    @Test func aFocusListedTwiceKeepsTheFirstSeasonInServerOrder() {
+        var options = tests.menuOptions()
+        let repeatedSkill = options[1].skills[0]
+        options[0].skills.append(repeatedSkill)
+        let menu = HomeMenuProgress.make(options: options, skills: tests.snapshotSkills())
+        #expect(menu.focused(on: "roux").map(\.id) == ["basics"])
+    }
+
     @Test func aFocusTheMenuDoesNotNameHidesNothing() {
         let menu = HomeMenuProgress.make(options: tests.menuOptions(), skills: tests.snapshotSkills())
         #expect(menu.focused(on: "stocks").map(\.id) == ["basics", "sauces"])

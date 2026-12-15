@@ -11,16 +11,30 @@ final class OpeningNightUITests: XCTestCase {
         visit(appearance: "dark")
     }
 
+    @MainActor func testEmptyEmailFieldsAtTheLargestTextSize() {
+        let arguments = XCUIApplication.newCook + ["--appearance-dark"] + GalleryLayoutUITests.largestTextSize
+        let app = XCUIApplication.launched(arguments)
+        openEmail(in: app)
+        app.scroll(to: app.secureTextFields["auth-password"])
+        capture("backstage-pass", appearance: "largest-dark", in: app)
+    }
+
     @MainActor private func visit(appearance: String) {
         let app = XCUIApplication.launched(XCUIApplication.newCook + ["--appearance-\(appearance)"])
         XCTAssertTrue(app.buttons["open-email-auth"].waitForExistence(timeout: 5))
         capture("opening-titles", appearance: appearance, in: app)
-        app.buttons["open-email-auth"].tap()
-        XCTAssertTrue(app.textFields["auth-email"].waitForExistence(timeout: 5))
+        openEmail(in: app)
         capture("backstage-pass", appearance: appearance, in: app)
         app.buttons["close-email-auth"].tap()
         app.buttons["sign-in-fake"].tap()
         captureOnboarding(in: app, appearance: appearance)
+    }
+
+    @MainActor private func openEmail(in app: XCUIApplication) {
+        let entry = app.buttons["open-email-auth"]
+        app.scroll(to: entry)
+        entry.tap()
+        XCTAssertTrue(app.textFields["auth-email"].waitForExistence(timeout: 5))
     }
 
     @MainActor private func captureOnboarding(in app: XCUIApplication, appearance: String) {
@@ -36,7 +50,7 @@ final class OpeningNightUITests: XCTestCase {
     @MainActor private func captureQuestion(_ question: String, appearance: String, in app: XCUIApplication) {
         XCTAssertTrue(app.element("question-\(question)").waitForExistence(timeout: 5))
         capture(question, appearance: appearance, in: app)
-        checkControls(for: question, in: app)
+        checkControls(for: question, appearance: appearance, in: app)
         let next = app.buttons["onboarding-next"]
         if next.exists {
             next.tap()
@@ -45,17 +59,18 @@ final class OpeningNightUITests: XCTestCase {
         }
     }
 
-    @MainActor private func checkControls(for question: String, in app: XCUIApplication) {
-        if question == "avoid" { addKnownAllergy(in: app) }
+    @MainActor private func checkControls(for question: String, appearance: String, in app: XCUIApplication) {
+        if question == "avoid" { addKnownAllergy(in: app, appearance: appearance) }
         if question == "cupboard" {
             app.assertCanBeTapped(app.textFields["cupboard-type"])
             app.assertCanBeTapped(app.buttons["cupboard-add"])
         }
     }
 
-    @MainActor private func addKnownAllergy(in app: XCUIApplication) {
+    @MainActor private func addKnownAllergy(in app: XCUIApplication, appearance: String) {
         let search = app.textFields["avoid-search"]
         app.assertCanBeTapped(search)
+        capture("avoid-empty-field", appearance: appearance, in: app)
         search.tap()
         search.typeText("Nuts")
         let add = app.buttons["avoid-add-fake-nuts"]
