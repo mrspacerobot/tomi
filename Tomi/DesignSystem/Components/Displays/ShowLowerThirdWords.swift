@@ -6,14 +6,18 @@ struct ShowLowerThirdWords: View {
 
     var body: some View {
         if let label {
-            ShowLowerThirdSegment(words: label, ink: .showWhite, ground: .showRed)
+            ShowFlag(label)
         }
-        ShowLowerThirdSegment(words: title, ink: .showInk, ground: .showGold)
+        Text(title).textStyle(.lowerThird, color: .stageInk)
     }
 }
 
-#Preview("Morning") { ShowLowerThird(label: .showGalleryOnAir, title: .showGalleryEpisodeGuide) }
+#Preview("Morning") {
+    HStack { ShowLowerThirdWords(label: .showGalleryOnAir, title: .showGalleryEpisodeGuide) }
+        .padding().background { ShowStage() }
+}
 #Preview("Evening, largest text") {
-    ShowLowerThird(label: .showGalleryOnAir, title: .showGalleryEpisodeGuide)
+    VStack { ShowLowerThirdWords(label: .showGalleryOnAir, title: .showGalleryEpisodeGuide) }
+        .padding().background { ShowStage() }
         .preferredColorScheme(.dark).dynamicTypeSize(.accessibility5)
 }

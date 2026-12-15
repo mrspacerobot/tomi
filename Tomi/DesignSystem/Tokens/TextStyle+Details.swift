@@ -8,7 +8,7 @@ nonisolated extension TextStyle {
         case .marqueeKicker: .showBulb
         case .showNote, .showMeta: .showMuted
         case .showTitle, .showLede: .stageInk
-        case .showLabel: .stageGold
+        case .showLabel: .stageLabel
         case .showStat, .cardTitle, .lowerThird, .showBodyStrong, .showBody, .showText, .showPill, .showTag, .showGlyph:
             .showInk
         }

@@ -1,17 +1,21 @@
 import SwiftUI
 
+/// The show's caption at the top of a screen: the title in show type on the stage, after an optional red flag such
+/// as "4 of 7". Inside a card, use a `ShowFlag` instead.
 struct ShowLowerThird: View {
     var label: LocalizedStringResource?
     let title: LocalizedStringResource
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 0) { ShowLowerThirdWords(label: label, title: title) }.fixedSize()
-            VStack(spacing: 0) { ShowLowerThirdWords(label: label, title: title) }
+            HStack(spacing: ShowSize.gap) { words }.fixedSize()
+            VStack(alignment: .leading, spacing: ShowSize.compact) { words }
         }
-        .clipShape(.rect(cornerRadius: Radius.showSmall))
-        .shadow(color: ColorRole.showScrim.color, radius: ShowShadow.lowerThirdRadius, y: ShowShadow.lowerThirdOffset)
         .accessibilityElement(children: .combine)
+    }
+
+    private var words: ShowLowerThirdWords {
+        ShowLowerThirdWords(label: label, title: title)
     }
 }
 

@@ -4,7 +4,7 @@ import TomiCore
 struct HomeSpecialCopy: View {
     var body: some View {
         VStack(alignment: .leading, spacing: ShowSize.gap) {
-            ShowLowerThird(title: .guideOnAir)
+            ShowFlag(.guideOnAir)
             Text(.homeSpecialTitle).textStyle(.cardTitle)
             Text(.homeSpecialPrompt).textStyle(.showNote)
         }

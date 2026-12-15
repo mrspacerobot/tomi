@@ -8,7 +8,7 @@ struct HomeProgressNote: View {
     var body: some View {
         ShowCard {
             VStack(alignment: .leading, spacing: ShowSize.gap) {
-                ShowLowerThird(title: .offAirBadge).accessibilityIdentifier("off-air-badge")
+                ShowFlag(.offAirBadge).accessibilityIdentifier("off-air-badge")
                 Text(words).textStyle(.showText).accessibilityIdentifier("home-progress-note")
             }
         }

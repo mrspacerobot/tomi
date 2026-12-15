@@ -20,6 +20,7 @@ nonisolated extension ColorRole {
         case .stageInk: Color(.stageInk)
         case .stageMuted: Color(.stageMuted)
         case .stageGold: Color(.stageGold)
+        case .stageLabel: Color(.stageLabel)
         case .showSurface: Color(.showSurface)
         case .showInk: Color(.showInk)
         case .showMuted: Color(.showMuted)

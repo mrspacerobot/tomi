@@ -8,7 +8,7 @@ struct SuggestionCardHeader: View {
 
     var body: some View {
         if let photo { SuggestionPhoto(photo: photo) }
-        if let flag { ShowLowerThird(title: flag) }
+        if let flag { ShowFlag(flag) }
         SuggestionHeading(suggestion: suggestion, isSpecial: flag != nil)
     }
 }

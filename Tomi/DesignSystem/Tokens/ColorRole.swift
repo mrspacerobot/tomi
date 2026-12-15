@@ -29,6 +29,8 @@ nonisolated enum ColorRole: CaseIterable, Sendable {
     case stageInk
     case stageMuted
     case stageGold
+    /// Section labels on the stage: tomato red in the morning show, coral in the evening show.
+    case stageLabel
     case showSurface
     case showInk
     case showMuted

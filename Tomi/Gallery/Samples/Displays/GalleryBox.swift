@@ -8,7 +8,7 @@
         var body: some View {
             ShowCard {
                 VStack(alignment: .leading, spacing: ShowSize.gap) {
-                    ShowLowerThird(title: .sampleBoxFlag)
+                    ShowFlag(.sampleBoxFlag)
                     Text(.sampleBoxTitle)
                         .textStyle(.cardTitle)
                         .accessibilityIdentifier("gallery-box-title")

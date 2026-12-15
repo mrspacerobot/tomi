@@ -8,7 +8,7 @@ struct TeachingConceptBox: View {
     var body: some View {
         ShowCard {
             VStack(alignment: .leading, spacing: ShowSize.gap) {
-                ShowLowerThird(title: .cookingTheTechnique)
+                ShowFlag(.cookingTheTechnique)
                 Text(teaching.introduction.concept).textStyle(.cardTitle)
                 Text(teaching.introduction.what).textStyle(.showText)
                 Text(teaching.introduction.why).textStyle(.showText, color: .showMuted)

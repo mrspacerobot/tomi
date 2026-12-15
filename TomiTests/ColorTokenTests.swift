@@ -23,7 +23,7 @@ import TomiCore
         let grounds = Set(ColorRole.bodyTextPairings.map(\.ground))
         #expect(
             grounds == [
-                .stage, .stageGlow, .showSurface, .showRed, .showGold,
+                .stage, .stageGlow, .showSurface, .showRed,
                 .showChipFill, .showTabHighlight, .showCorrect, .showError, .showBlue, .curtainRed, .curtainLight,
                 .curtainShade, .showSign,
             ]
@@ -44,7 +44,8 @@ import TomiCore
     }
 
     @Test(arguments: [
-        ColorRole.stage, .stageGlow, .stageInk, .stageMuted, .stageGold, .showSurface, .showChipFill, .showTabHighlight,
+        ColorRole.stage, .stageGlow, .stageInk, .stageMuted, .stageGold, .stageLabel, .showSurface, .showChipFill,
+        .showTabHighlight,
     ])
     @MainActor func aRoleThatChangesWithTheAppearanceHasADarkValue(role: ColorRole) {
         #expect(role.rgb(in: .light) != role.rgb(in: .dark))

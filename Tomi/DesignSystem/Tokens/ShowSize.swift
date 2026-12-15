@@ -28,4 +28,6 @@ nonisolated enum ShowSize {
     static let backIcon: CGFloat = 20
     /// The margin a recipe step's number stands in, wide enough for two digits.
     static let stepNumberWidth: CGFloat = 26
+    /// The radius of the half-moon cut from each side of a show ticket.
+    static let ticketNotch: CGFloat = 11
 }
