@@ -37,6 +37,7 @@ final class OpeningEmailCaptureUITests: XCTestCase {
         app.buttons["auth-create-account"].tap()
         app.buttons["auth-create-submit"].tap()
         XCTAssertTrue(app.staticTexts["auth-confirmation-message"].waitForExistence(timeout: 5))
+        app.dismissSystemSheet()
         capture("confirmation-\(appearance)", in: app)
     }
 
