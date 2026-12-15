@@ -15,7 +15,12 @@ final class OpeningNightUITests: XCTestCase {
         let arguments = XCUIApplication.newCook + ["--appearance-dark"] + GalleryLayoutUITests.largestTextSize
         let app = XCUIApplication.launched(arguments)
         openEmail(in: app)
-        app.scroll(to: app.secureTextFields["auth-password"])
+        app.assertCanBeTapped(app.secureTextFields["auth-password"])
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+        XCTAssertTrue(app.textFields["auth-email"].isHittable)
+        XCTAssertTrue(app.secureTextFields["auth-password"].isHittable)
         capture("backstage-pass", appearance: "largest-dark", in: app)
     }
 
@@ -69,6 +74,7 @@ final class OpeningNightUITests: XCTestCase {
 
     @MainActor private func addKnownAllergy(in app: XCUIApplication, appearance: String) {
         let search = app.textFields["avoid-search"]
+        app.scrollGalleryDown()
         app.assertCanBeTapped(search)
         capture("avoid-empty-field", appearance: appearance, in: app)
         search.tap()
