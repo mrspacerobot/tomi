@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// A printed ticket's outline: a rounded card with a half-moon notch cut from each side at its middle. Filled
-/// even-odd, the notches are holes the stage shows through.
+/// A printed ticket's outline: a rounded card with a half-moon notch cut from each side at its middle, so the
+/// stage shows through.
 nonisolated struct ShowTicketShape: Shape {
     func path(in rect: CGRect) -> Path {
-        var outline = Path(roundedRect: rect, cornerRadius: Radius.showCard)
+        let card = Path(roundedRect: rect, cornerRadius: Radius.showCard)
+        var notches = Path()
         for edge in [rect.minX, rect.maxX] {
-            outline.addEllipse(in: notch(centredAt: CGPoint(x: edge, y: rect.midY)))
+            notches.addEllipse(in: notch(centredAt: CGPoint(x: edge, y: rect.midY)))
         }
-        return outline
+        return card.subtracting(notches)
     }
 
     private func notch(centredAt centre: CGPoint) -> CGRect {

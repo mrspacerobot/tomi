@@ -4,7 +4,7 @@ import SwiftUI
 struct ShowTicketGround: View {
     var body: some View {
         ShowTicketShape()
-            .fill(ColorRole.showSurface.color, style: FillStyle(eoFill: true))
+            .fill(ColorRole.showSurface.color)
             .shadow(color: ColorRole.showShadow.color, radius: ShowShadow.cardRadius, y: ShowShadow.cardOffset)
     }
 }
