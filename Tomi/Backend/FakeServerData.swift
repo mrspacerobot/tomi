@@ -56,7 +56,7 @@ nonisolated struct FakeServerData: Sendable {
         let answer: [String: Any] = [
             "graphVersion": Self.graphVersion,
             "rankedBy": RankedBy.overlap.rawValue,
-            "special": offers.first as Any,
+            "recommended": offers.first as Any,
             "alternatives": Array(offers.dropFirst()),
         ]
         let data = try JSONSerialization.data(withJSONObject: answer)
