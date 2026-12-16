@@ -2797,14 +2797,14 @@
         }
       }
     },
-    "confirm.unknown": {
-      "comment": "Line for something the photo showed that matched no ingredient. The placeholder is what the model saw.",
+    "confirm.notUsed": {
+      "comment": "Quiet line under the fridge line-up naming what the photo showed that no recipe uses. The placeholder is those things as a list, already joined the cook's way (\"sriracha, chili oil and a jam jar\").",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tomi did not know \"%@\""
+            "value": "Not used tonight: %@"
           }
         }
       }

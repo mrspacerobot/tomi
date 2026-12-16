@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The items as chips: ticked ones on, the others off. Things the server did not know are listed in words.
+/// The items as chips: ticked ones on, the others off. What no recipe uses follows in one quiet line.
 struct ConfirmChips: View {
     let model: ScanModel
 
@@ -12,7 +12,7 @@ struct ConfirmChips: View {
                         .accessibilityIdentifier("confirm-item-" + item.label)
                 }
             }
-            UnknownItems(items: model.list.items.filter { $0.ingredient == nil })
+            NotUsedTonight(labels: model.list.unusedLabels)
         }
     }
 }
