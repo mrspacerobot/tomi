@@ -36,7 +36,7 @@ struct CookingIntroductionView: View {
             CookingIntroductionActions(
                 model: model,
                 start: start,
-                close: { path.removeLast() }
+                close: { path.returnToSuggestion() }
             )
         }
         .padding(Spacing.screenMargin)

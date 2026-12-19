@@ -4618,6 +4618,162 @@
           }
         }
       }
+    },
+    "cooking.lesson.title": {
+      "comment": "Navigation title for the technique lesson, the first screen of cooking a dish, before the introduction.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson"
+          }
+        }
+      }
+    },
+    "cooking.lesson.lowerThird": {
+      "comment": "Lower-third heading on the technique lesson. The technique name follows as the title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's technique"
+          }
+        }
+      }
+    },
+    "cooking.lesson.practisedOn": {
+      "comment": "Line under the technique name on the lesson. The placeholder is the dish title as the server wrote it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will practise it on %@."
+          }
+        }
+      }
+    },
+    "cooking.lesson.how": {
+      "comment": "Section heading on the lesson above the technique's method, a numbered list of graph-authored steps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it's done"
+          }
+        }
+      }
+    },
+    "cooking.lesson.watchFor": {
+      "comment": "Section heading on the lesson above the cues: what the cook sees, hears, smells, feels or tastes as the move goes right.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What to watch for"
+          }
+        }
+      }
+    },
+    "cooking.lesson.mistakes": {
+      "comment": "Section heading on the lesson above the mistakes cooks make with the technique, each with its fix.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common mistakes"
+          }
+        }
+      }
+    },
+    "cooking.lesson.fix": {
+      "comment": "Line under one common mistake on the lesson. The placeholder is the graph-authored fix.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instead: %@"
+          }
+        }
+      }
+    },
+    "cooking.lesson.continue": {
+      "comment": "Button at the end of the technique lesson. It opens the dish the cook practises the technique on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's cook"
+          }
+        }
+      }
+    },
+    "cooking.lesson.sense.see": {
+      "comment": "Small label above one cue on the lesson, naming the sense the cue is for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You see"
+          }
+        }
+      }
+    },
+    "cooking.lesson.sense.hear": {
+      "comment": "Small label above one cue on the lesson, naming the sense the cue is for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You hear"
+          }
+        }
+      }
+    },
+    "cooking.lesson.sense.smell": {
+      "comment": "Small label above one cue on the lesson, naming the sense the cue is for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You smell"
+          }
+        }
+      }
+    },
+    "cooking.lesson.sense.feel": {
+      "comment": "Small label above one cue on the lesson, naming the sense the cue is for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You feel"
+          }
+        }
+      }
+    },
+    "cooking.lesson.sense.taste": {
+      "comment": "Small label above one cue on the lesson, naming the sense the cue is for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You taste"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

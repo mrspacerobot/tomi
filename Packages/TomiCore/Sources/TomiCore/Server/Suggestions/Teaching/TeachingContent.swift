@@ -2,6 +2,7 @@
 struct TeachingContent {
     let technique: TeachingTechnique
     let introduction: TeachingIntroduction
+    let lesson: TeachingLesson?
     let quiz: [TeachingQuestion]?
 
     var isReviewed: Bool {
@@ -16,6 +17,7 @@ struct TeachingContent {
     init(values: KeyedDecodingContainer<Teaching.CodingKeys>) throws {
         technique = try values.decode(TeachingTechnique.self, forKey: .technique)
         introduction = try values.decode(TeachingIntroduction.self, forKey: .introduction)
+        lesson = (try? values.decodeIfPresent(TeachingLesson.self, forKey: .lesson)) ?? nil
         let decodedQuiz = try? values.decodeIfPresent([TeachingQuestion].self, forKey: .quiz)
         quiz = Self.validQuiz(decodedQuiz ?? nil, technique: technique)
     }

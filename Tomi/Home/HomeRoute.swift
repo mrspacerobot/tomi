@@ -9,6 +9,7 @@ enum HomeRoute: Hashable {
     case episode(SkillID)
     case question(ProfileQuestion)
     case suggestion(Suggestion)
+    case lesson(Suggestion)
     case introduction(Suggestion)
     case preparation(Suggestion)
     case steps(CookingSession)
