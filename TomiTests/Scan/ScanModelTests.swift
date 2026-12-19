@@ -23,14 +23,14 @@ import TomiCore
 
     @Test func aPhotoIsReadWithoutAnyConsentStep() async throws {
         let model = try await scan()
-        await model.send(jpeg: PhotoSource.fakePhoto)
+        await model.add(jpeg: PhotoSource.fakePhoto)
         #expect(model.stage == .confirming)
         #expect(!model.list.items.isEmpty)
     }
 
     @Test func unsureAndUnknownItemsDoNotCountUntilTicked() async throws {
         let model = try await scan()
-        await model.send(jpeg: PhotoSource.fakePhoto)
+        await model.add(jpeg: PhotoSource.fakePhoto)
         let ticked = model.list.items.filter(\.isTicked)
         #expect(model.list.confirmedIngredients.count == ticked.count)
         #expect(ticked.count < model.list.items.count)

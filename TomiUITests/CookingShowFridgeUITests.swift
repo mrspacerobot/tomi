@@ -27,9 +27,9 @@ final class CookingShowFridgeUITests: XCTestCase {
 
     @MainActor private func readPhoto(in app: XCUIApplication, appearance: String) {
         app.buttons["scan-pick-photo"].tap()
-        XCTAssertTrue(app.staticTexts["scan-waiting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("fridge-photo-reading").waitForExistence(timeout: 5))
         capture("fridge-reading-\(appearance)", in: app)
-        XCTAssertTrue(app.element("fridge-photo-preview").waitForExistence(timeout: 15))
+        app.waitForTheLineUp()
         capture("fridge-line-up-\(appearance)", in: app)
     }
 

@@ -25,7 +25,7 @@ import TomiCore
             grounds == [
                 .stage, .stageGlow, .showSurface, .showRed,
                 .showChipFill, .showTabHighlight, .showCorrect, .showError, .showBlue, .curtainRed, .curtainLight,
-                .curtainShade, .showSign,
+                .curtainShade, .showSign, .showGold, .showInk,
             ]
         )
     }

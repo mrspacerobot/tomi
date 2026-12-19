@@ -26,5 +26,7 @@ nonisolated extension ColorRole {
         TextPairing(text: .showWhite, ground: .curtainLight),
         TextPairing(text: .showWhite, ground: .curtainShade),
         TextPairing(text: .showWhite, ground: .showSign),
+        TextPairing(text: .showInk, ground: .showGold),
+        TextPairing(text: .showWhite, ground: .showInk),
     ]
 }

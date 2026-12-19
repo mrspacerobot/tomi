@@ -1,31 +1,25 @@
 import SwiftUI
 
-/// The cook picks the fridge photo, or types instead.
+/// No photo yet: where the photos will go, then take one, choose one, or type instead. A camera the cook turned
+/// off says how to turn it on in the photos' place.
 struct ScanReadyView: View {
     let model: ScanModel
-    let photos: PhotoSource
+    let sources: FridgePhotoSources
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ShowSize.rowGap) {
                 ShowLowerThird(title: .fridgeLive).accessibilityIdentifier("fridge-live-label")
                 ScanHeader(title: .scanReadyTitle, identifier: "scan-ready-title", problem: model.problem)
-                FridgeReadyHost()
-                FridgePhotoPicker(source: photos, onPhoto: send, onFailure: model.photoFailed)
-                Button(action: model.typeInstead) { Text(.scanTypeInstead).textStyle(.showLede) }
-                    .frame(minHeight: TouchTarget.minimum)
-                    .accessibilityIdentifier("scan-type-instead")
+                if model.isCameraOff { CameraOffCard() } else { FridgePhotosEmpty() }
+                ScanPhotoWays(model: model, sources: sources)
             }
             .padding(ShowSize.edge)
         }
-    }
-
-    private func send(_ jpeg: Data) {
-        Task { await model.send(jpeg: jpeg) }
+        .onAppear { model.isCameraOff = sources.camera == .device && CameraAccess.isTurnedOff }
     }
 }
 
 #Preview {
-    ScanReadyView(model: .preview(), photos: .fixed(PhotoSource.fakePhoto))
-        .background { ShowStage() }
+    ScanReadyView(model: .preview(), sources: .preview).background { ShowStage() }
 }

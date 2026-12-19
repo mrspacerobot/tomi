@@ -1,3 +1,4 @@
+import Foundation
 import TomiCore
 
 /// What the cook confirms: the scan's items and what they typed. Only ticked items with an ingredient count.
@@ -40,5 +41,29 @@ struct ConfirmList: Equatable {
         } else {
             items.append(ConfirmItem(typed: ingredient))
         }
+    }
+
+    /// Adds what a photo saw. A food already on the list keeps the cook's tick and remembers this photo too.
+    mutating func merge(_ seen: [ScanItem], from photo: UUID) {
+        for item in seen {
+            if let position = items.firstIndex(where: { $0.isSame(as: item) }) {
+                items[position].photos.insert(photo)
+            } else {
+                items.append(ConfirmItem(item, from: photo))
+            }
+        }
+    }
+
+    /// Forgets a removed photo, and every food only it showed that the cook did not type.
+    mutating func remove(photo: UUID) {
+        for position in items.indices {
+            items[position].photos.remove(photo)
+        }
+        items.removeAll { $0.photos.isEmpty && !$0.isTyped }
+    }
+
+    /// The list's line for a food a photo showed.
+    func item(for seen: ScanItem) -> ConfirmItem? {
+        items.first { $0.isSame(as: seen) }
     }
 }

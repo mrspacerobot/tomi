@@ -121,30 +121,6 @@
         }
       }
     },
-    "fridge.photoInvitation": {
-      "comment": "Tomi’s invitation above the photo picker.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show me your fridge!"
-          }
-        }
-      }
-    },
-    "fridge.photoExplanation": {
-      "comment": "Explanation before the cook chooses a photo.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One photo is enough. I’ll spot what you have and pick tonight’s dish."
-          }
-        }
-      }
-    },
     "fridge.photoLabel": {
       "comment": "Accessibility label for the photo preview.",
       "extractionState": "manual",
@@ -2762,13 +2738,13 @@
       }
     },
     "scan.pickPhoto": {
-      "comment": "Button that opens the cook's photos to pick a fridge photo.",
+      "comment": "Button on the fridge screen, and a choice when adding another photo. It opens the cook’s own photos to pick a photo of the fridge or cupboard.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a photo of your fridge"
+            "value": "Choose from your photos"
           }
         }
       }
@@ -4771,6 +4747,270 @@
           "stringUnit": {
             "state": "translated",
             "value": "You taste"
+          }
+        }
+      }
+    },
+    "scan.takePhoto": {
+      "comment": "Main button on the fridge screen. It opens the camera to photograph the fridge.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a photo"
+          }
+        }
+      }
+    },
+    "scan.cameraOff.title": {
+      "comment": "Title of the card on the fridge screen when the cook has turned the camera off for Tomi.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera is off"
+          }
+        }
+      }
+    },
+    "scan.cameraOff.message": {
+      "comment": "Text of the camera-off card on the fridge screen. The other two ways in are the buttons below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it on in Settings, choose a photo you already took, or type what you have."
+          }
+        }
+      }
+    },
+    "scan.cameraOff.settings": {
+      "comment": "Button in the camera-off card. It opens Tomi in the iPhone Settings app, where the camera can be turned on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "scan.empty.title": {
+      "comment": "Title inside the empty dashed frame on the fridge screen, before the cook has taken any photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photos go here"
+          }
+        }
+      }
+    },
+    "scan.empty.message": {
+      "comment": "Tomi’s words inside the empty photo frame on the fridge screen. Several photos can be added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a few: each shelf, the door, the cupboard. I’ll mark everything I spot."
+          }
+        }
+      }
+    },
+    "scan.photo.count": {
+      "comment": "Small label over the large fridge photo: which photo is shown, of how many. The first placeholder is the photo’s number, the second how many photos there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "scan.photo.number": {
+      "comment": "VoiceOver label of a small photo in the strip under the large photo. The placeholder is the photo’s number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo %lld"
+          }
+        }
+      }
+    },
+    "scan.photo.shortNumber": {
+      "comment": "The number printed on a small photo in the strip. The placeholder is the photo’s number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "scan.photo.remove": {
+      "comment": "VoiceOver label of the cross on a small photo. Removing it takes away the foods only that photo showed. The placeholder is the photo’s number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo %lld"
+          }
+        }
+      }
+    },
+    "scan.photo.failed": {
+      "comment": "Small label over a fridge photo the server could not read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomi couldn’t read this photo"
+          }
+        }
+      }
+    },
+    "scan.photo.readingNote": {
+      "comment": "Shown under the photo strip while Tomi reads the photo shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What I spot here joins your list in a moment. You can keep ticking the others."
+          }
+        }
+      }
+    },
+    "scan.photo.failedNote": {
+      "comment": "Shown under the photo strip when Tomi could not read the photo shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this photo with its cross and take another, or type what you have."
+          }
+        }
+      }
+    },
+    "scan.addPhoto": {
+      "comment": "Short label on the tile after the photos. It adds another photo of a shelf, the door or the cupboard.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "scan.addPhoto.label": {
+      "comment": "VoiceOver label of the add tile after the photos, and the hidden title of its choice between taking and choosing a photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add another photo"
+          }
+        }
+      }
+    },
+    "scan.foods.title": {
+      "comment": "Heading over the numbered foods of the photo shown. The placeholder is the photo’s number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In photo %lld"
+          }
+        }
+      }
+    },
+    "scan.foods.hint": {
+      "comment": "Quiet hint next to the heading of the numbered foods: tapping a food marks it on the photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap one to find it"
+          }
+        }
+      }
+    },
+    "scan.foods.none": {
+      "comment": "Shown in place of the numbered foods when Tomi read the photo but found no food a recipe uses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here I can cook with yet. Add another photo or type what you have."
+          }
+        }
+      }
+    },
+    "scan.foods.find": {
+      "comment": "VoiceOver label of a numbered food. Tapping it marks the food on the photo. The placeholder is the food’s name as Tomi saw it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %@ on the photo"
+          }
+        }
+      }
+    },
+    "scan.foods.unsure": {
+      "comment": "Under a numbered food Tomi is not sure about, or that the cook unticked. It starts unticked and counts only when ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sure - tick if it’s there"
+          }
+        }
+      }
+    },
+    "confirm.tickedCount": {
+      "comment": "Over the find button on the line-up: how many foods from the photos and typing are ticked. The placeholder is the count.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld food ticked"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld foods ticked"
+                }
+              }
+            }
           }
         }
       }

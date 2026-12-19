@@ -10,6 +10,7 @@ actor FakeTomiAPI: TomiAPI {
     private let data: FakeServerData
     let configuration: FakeTomiAPIConfiguration
     private var profileReadCount = 0
+    private var photosRead = 0
     /// How many quiz picks reached the fake, so a test can tell a pick that was never sent.
     private(set) var quizPicksReceived = 0
     private var pendingProfile: CheckedContinuation<ProfileEnvelope, Never>?
@@ -57,12 +58,6 @@ actor FakeTomiAPI: TomiAPI {
         return envelope
     }
 
-    func scan(jpeg: Data) async throws -> ScanResult {
-        if configuration.slowScan { try await Task.sleep(for: .seconds(10)) }
-        releasePendingProfile()
-        return data.scan()
-    }
-
     private func waitForProfile() async -> ProfileEnvelope {
         await withCheckedContinuation { pendingProfile = $0 }
     }
@@ -98,5 +93,14 @@ actor FakeTomiAPI: TomiAPI {
         }
         defer { quizMarking = marking }
         return try marking.verdict(for: pick)
+    }
+}
+
+extension FakeTomiAPI {
+    func scan(jpeg: Data) async throws -> ScanResult {
+        if configuration.slowScan { try await Task.sleep(for: .seconds(10)) }
+        releasePendingProfile()
+        photosRead += 1
+        return data.scan(photo: photosRead)
     }
 }

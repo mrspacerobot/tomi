@@ -10,30 +10,22 @@ nonisolated struct FakeServerData: Sendable {
 
     let options: LibraryOptions
     private let suggestionFixtures: [Data]
+    private let scans: [ScanResult]
 
     init() {
         options = Self.readOptions()
         suggestionFixtures = Self.readSuggestionFixtures()
+        scans = Self.readScans()
     }
 
-    /// The first two ingredients of the first lesson, sure; its third, unsure; and things the server does not know.
-    func scan() -> ScanResult {
-        var items: [ScanItem] = []
-        for (position, ingredient) in options.ingredients.prefix(3).enumerated() {
-            items.append(Self.item(ingredient, sure: position < 2))
+    /// The fixture's scans in turn: the fridge, then another shelf, which shows the eggs again and two new foods.
+    /// Each food carries its box on the fake photo. A photo after the last gets the last scan again.
+    func scan(photo number: Int = 1) -> ScanResult {
+        let position = min(max(number, 1), scans.count) - 1
+        guard scans.indices.contains(position) else {
+            return ScanResult(scanID: "fake-scan", kept: true, items: [])
         }
-        for label in FakeOptions.unknownThings {
-            items.append(ScanItem(label: label, ingredient: nil, confidence: 0.8))
-        }
-        return ScanResult(scanID: "fake-scan", kept: true, items: items)
-    }
-
-    private static func item(_ ingredient: NamedOption, sure: Bool) -> ScanItem {
-        var confidence = ScanItem.sureConfidence / 2
-        if sure {
-            confidence = 1
-        }
-        return ScanItem(label: ingredient.name.lowercased(), ingredient: ingredient, confidence: confidence)
+        return scans[position]
     }
 
     /// Exact when the word is one ingredient's name, ambiguous when it is part of several, none otherwise.

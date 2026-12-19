@@ -6,11 +6,15 @@ struct ScanStageView: View {
     let flow: AppFlowModel
     @Binding var path: [HomeRoute]
 
+    private var sources: FridgePhotoSources {
+        FridgePhotoSources(photos: flow.services.photos, camera: flow.services.camera)
+    }
+
     var body: some View {
         switch model.stage {
-        case .reading, .finding: ScanWaitingView(stage: model.stage, photo: model.previewPhoto)
-        case .ready: ScanReadyView(model: model, photos: flow.services.photos)
-        case .confirming: ConfirmView(model: model)
+        case .finding: ScanWaitingView()
+        case .ready: ScanReadyView(model: model, sources: sources)
+        case .confirming: ConfirmView(model: model, sources: sources)
         case .menu(let menu): SuggestionsView(menu: menu, options: flow.profile.listedOptions, path: $path)
         case .nothingTonight: NothingTonightView(model: model, path: $path)
         }

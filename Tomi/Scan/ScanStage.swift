@@ -2,10 +2,9 @@ import TomiCore
 
 /// Where the fridge scan is.
 enum ScanStage: Equatable {
-    /// The cook picks a photo, or types instead.
+    /// No photo yet: the cook takes or chooses one, or types instead.
     case ready
-    case reading
-    /// The cook ticks, unticks and types what they have tonight.
+    /// The photos with their foods marked, read in place: the cook ticks, unticks and types what they have tonight.
     case confirming
     case finding
     case menu(TonightsMenu)
