@@ -14,6 +14,18 @@ struct ConfirmList: Equatable {
         return ids
     }
 
+    /// What matched no ingredient of the server, each named once in the order seen. No recipe can use it.
+    var unusedLabels: [String] {
+        var labels: [String] = []
+        var seen: Set<String> = []
+        for item in items where item.ingredient == nil {
+            if seen.insert(item.label.lowercased()).inserted {
+                labels.append(item.label)
+            }
+        }
+        return labels
+    }
+
     mutating func toggle(_ id: ConfirmItem.ID) {
         guard let position = items.firstIndex(where: { $0.id == id }), items[position].ingredient != nil else {
             return

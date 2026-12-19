@@ -16,13 +16,15 @@ nonisolated struct FakeServerData: Sendable {
         suggestionFixtures = Self.readSuggestionFixtures()
     }
 
-    /// The first two ingredients of the first lesson, sure; its third, unsure; and a thing the server does not know.
+    /// The first two ingredients of the first lesson, sure; its third, unsure; and things the server does not know.
     func scan() -> ScanResult {
         var items: [ScanItem] = []
         for (position, ingredient) in options.ingredients.prefix(3).enumerated() {
             items.append(Self.item(ingredient, sure: position < 2))
         }
-        items.append(ScanItem(label: FakeOptions.unknownThing, ingredient: nil, confidence: 0.8))
+        for label in FakeOptions.unknownThings {
+            items.append(ScanItem(label: label, ingredient: nil, confidence: 0.8))
+        }
         return ScanResult(scanID: "fake-scan", kept: true, items: items)
     }
 
