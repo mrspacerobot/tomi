@@ -76,8 +76,9 @@ enum GraphJSON {
             + #", "reason": "Quick tonight.", "checked": "# + checked + extra + "}"
     }
 
-    static func response(special: String, alternatives: [String]) -> String {
-        #"{"rankedBy": "model", "special": "#
-            + special + #", "alternatives": ["# + alternatives.joined(separator: ", ") + "]}"
+    /// The answer as the server sends it. `offerKey` is `special` for a server from before the rename.
+    static func response(recommended: String, alternatives: [String], offerKey: String = "recommended") -> String {
+        #"{"rankedBy": "model", ""# + offerKey + #"": "#
+            + recommended + #", "alternatives": ["# + alternatives.joined(separator: ", ") + "]}"
     }
 }

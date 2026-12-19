@@ -1,4 +1,5 @@
-/// What `POST /v1/lessons/suggest` sends back: tonight's special and up to two alternatives, from the graph.
+/// What `POST /v1/lessons/suggest` sends back: tonight's special (`recommended` on the wire) and up to two
+/// alternatives, from the graph.
 /// A suggestion that cannot be read is left out, so it is unavailable and never shown on trust.
 public struct SuggestionsResponse: Hashable, Decodable, Sendable {
     /// How the suggestions were ordered, or nil when a newer server names a way this build does not know.
@@ -20,6 +21,6 @@ public struct SuggestionsResponse: Hashable, Decodable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case graphVersion, rankedBy, special, alternatives
+        case graphVersion, rankedBy, recommended, special, alternatives
     }
 }

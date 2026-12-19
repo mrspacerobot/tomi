@@ -4,7 +4,7 @@ extension SuggestionsResponse {
     static func readSuggestions(
         _ container: KeyedDecodingContainer<CodingKeys>
     ) throws -> (special: Suggestion?, alternatives: [Suggestion]) {
-        let sentSpecial = try container.decodeIfPresent(LossySuggestion.self, forKey: .special)
+        let sentSpecial = try container.decodeIfPresent(LossySuggestion.self, forKey: offerKey(in: container))
         let sentAlternatives = try container.decode([LossySuggestion].self, forKey: .alternatives)
         let sent = (sentSpecial.map { [$0] } ?? []) + sentAlternatives
         let readable = sent.compactMap(\.suggestion)
@@ -13,6 +13,12 @@ extension SuggestionsResponse {
             throw DecodingError.dataCorrupted(context)
         }
         return (sentSpecial?.suggestion, sentAlternatives.compactMap(\.suggestion))
+    }
+
+    /// Tonight's offer is `recommended`. A server from before the rename sends it only as `special`; a server that
+    /// sends both is read by the new name, even when that says there is no offer.
+    private static func offerKey(in container: KeyedDecodingContainer<CodingKeys>) -> CodingKeys {
+        container.contains(.recommended) ? .recommended : .special
     }
 }
 

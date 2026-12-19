@@ -79,7 +79,7 @@ import Testing
     /// One bad suggestion leaves out only itself; the others of the answer are still read.
     @Test func aSuggestionWithoutARecipeIsLeftOutOfTheAnswer() throws {
         let broken = GraphJSON.suggestion().replacing(#""recipe": {"#, with: #""xrecipe": {"#)
-        let answer = GraphJSON.response(special: broken, alternatives: [GraphJSON.suggestion()])
+        let answer = GraphJSON.response(recommended: broken, alternatives: [GraphJSON.suggestion()])
         let response = try ServerJSON.decode(SuggestionsResponse.self, from: answer)
         #expect(response.special == nil)
         #expect(response.alternatives.count == 1)
