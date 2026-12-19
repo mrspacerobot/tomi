@@ -1,7 +1,7 @@
 import XCTest
 
 /// The way into the cooking screens that every cooking UI test shares: the fake server, a returning cook, tonight's
-/// special, and its introduction.
+/// special, its technique lesson and its introduction.
 extension XCTestCase {
     @MainActor func cookingIntroduction(
         store: String = "--store-in-memory",
@@ -11,7 +11,25 @@ extension XCTestCase {
             XCUIApplication.returningCook + [store, "--fake-guided-cooking"] + extra
         )
         enterCookingMenu(app)
-        return openIntroduction(app)
+        let opened = openLesson(app)
+        passLesson(app)
+        return opened
+    }
+
+    /// Opens tonight's special and its technique lesson, the first screen of cooking it.
+    @MainActor func cookingLesson(extra: [String] = []) -> (XCUIApplication, String) {
+        let app = XCUIApplication.launched(
+            XCUIApplication.returningCook + ["--store-in-memory", "--fake-guided-cooking"] + extra
+        )
+        enterCookingMenu(app)
+        return openLesson(app)
+    }
+
+    /// Reads to the end of the technique lesson and goes on to the dish.
+    @MainActor func passLesson(_ app: XCUIApplication) {
+        XCTAssertTrue(app.element("cooking-lesson").waitForExistence(timeout: 5))
+        app.assertCanBeTapped(app.buttons["cooking-lesson-continue"])
+        app.buttons["cooking-lesson-continue"].tap()
     }
 
     @MainActor func enterCookingMenu(_ app: XCUIApplication) {
@@ -37,7 +55,7 @@ extension XCTestCase {
         add(attachment)
     }
 
-    @MainActor private func openIntroduction(_ app: XCUIApplication) -> (XCUIApplication, String) {
+    @MainActor private func openLesson(_ app: XCUIApplication) -> (XCUIApplication, String) {
         let suggestion = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'suggestion-open-'"))
             .firstMatch
         XCTAssertTrue(suggestion.waitForExistence(timeout: 5))

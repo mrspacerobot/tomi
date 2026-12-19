@@ -1,14 +1,15 @@
 import SwiftUI
 import TomiCore
 
-/// The button that opens the introduction to cooking the dish step by step.
+/// The button that starts cooking the dish: the technique lesson first when the server sent one, otherwise the
+/// introduction.
 struct SuggestionTeachingButton: View {
     let suggestion: Suggestion
     @Binding var path: [HomeRoute]
 
     var body: some View {
         Button {
-            path.append(.introduction(suggestion))
+            path.append(suggestion.teaching?.lesson == nil ? .introduction(suggestion) : .lesson(suggestion))
         } label: {
             Text(.cookingIntroductionOpen).frame(maxWidth: .infinity)
         }

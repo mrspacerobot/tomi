@@ -44,5 +44,6 @@ final class CookingIntroductionDismissalUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'suggestion-open-'"))
             .firstMatch.tap()
         app.buttons["cooking-introduction-open"].tap()
+        passLesson(app)
     }
 }

@@ -25,6 +25,10 @@ struct HomeDestination: View {
         case .question(let question): SettingsQuestionView(question: question, flow: flow)
         case .suggestion(let suggestion):
             SuggestionDetailView(suggestion: suggestion, options: flow.profile.listedOptions, path: $path)
+        case .lesson(let suggestion):
+            if let teaching = suggestion.teaching, let lesson = teaching.lesson {
+                CookingLessonView(suggestion: suggestion, teaching: teaching, lesson: lesson, path: $path)
+            }
         case .introduction(let suggestion):
             CookingIntroductionView(suggestion: suggestion, flow: flow, path: $path)
         case .preparation(let suggestion):
