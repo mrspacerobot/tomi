@@ -25,10 +25,10 @@ public struct Suggestion: Identifiable, Hashable, Decodable, Sendable {
         recipeID
     }
 
-    /// Teaching applies only to the exact recipe the graph authored; changed recipes remain browseable.
+    /// Teaching is written for the technique, so a stand-in swap keeps it; a left-out part changes the dish and drops
+    /// it (#237, tomi-backend#80).
     public var canOfferTeaching: Bool {
-        teaching != nil && changes.swaps.isEmpty && changes.leftOut.isEmpty
-            && safePlan.substitutions.isEmpty && safePlan.omittedParts.isEmpty
+        teaching != nil && changes.leftOut.isEmpty && safePlan.omittedParts.isEmpty
     }
 
     enum CodingKeys: String, CodingKey {

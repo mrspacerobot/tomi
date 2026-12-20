@@ -44,14 +44,16 @@ import TomiCore
         #expect(await model.prepare() == .restrictionsChanged)
     }
 
-    @Test func unavailableTeachingDoesNotFetchProfile() async throws {
+    /// A dish without teaching is cooked from its preparation, rechecked against the latest profile like any other.
+    @Test func aDishWithoutTeachingIsRecheckedBeforeItsSteps() async throws {
         let profile = CookProfile()
         let answer = try FakeServerData().suggestions(for: profile)
         let suggestion = try #require(answer.special)
+        #expect(suggestion.teaching == nil)
         let reader = CountingProfileReader(profile)
         let model = CookingIntroductionModel(suggestion: suggestion, profile: reader)
-        #expect(await model.prepare() == .unavailable)
-        #expect(reader.reads == 0)
+        #expect(await model.prepare() == .ready)
+        #expect(reader.reads == 1)
     }
 
     private func guidedSuggestion(checkedFor profile: CookProfile) throws -> Suggestion {

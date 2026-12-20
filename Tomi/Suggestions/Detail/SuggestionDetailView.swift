@@ -3,8 +3,8 @@ import TomiCore
 
 /// A dish on suggestion in full, as the approved running order lays it out (`round13-cooking-show-all.html`):
 /// the dish on the stage with what it was checked for, the ingredients with what to buy, what changed for this
-/// cook when anything did, and the steps. "Let's cook it" stays in reach at the bottom when the dish can be cooked
-/// step by step; a dish that cannot is cooked from the steps here.
+/// cook when anything did, and the steps. "Let's cook it" stays in reach at the bottom: every dish can be cooked step
+/// by step, with its lesson first when it can be taught.
 struct SuggestionDetailView: View {
     let suggestion: Suggestion
     let options: LibraryOptions
