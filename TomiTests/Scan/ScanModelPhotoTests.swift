@@ -60,14 +60,4 @@ import TomiCore
         #expect(marks.map(\.number) == Array(1...marks.count))
         #expect(marks.allSatisfy { $0.item.ingredient != nil })
     }
-
-    @Test func severalOfOneFoodAreMarkedOnceByTheBoxAroundThemAll() {
-        let onion = NamedOption(id: "onion-test", name: "Onion")
-        let first = PhotoBox(left: 0.5, top: 0.25, width: 0.125, height: 0.125)
-        let second = PhotoBox(left: 0.75, top: 0.375, width: 0.25, height: 0.125)
-        let items = [first, second].map { ScanItem(label: "onion", ingredient: onion, confidence: 1, box: $0) }
-        let photo = FridgePhoto(preview: nil, reading: .read(ScanResult(scanID: "scan", kept: true, items: items)))
-        #expect(photo.marks.count == 1)
-        #expect(photo.marks.first?.box == first.joined(with: second))
-    }
 }

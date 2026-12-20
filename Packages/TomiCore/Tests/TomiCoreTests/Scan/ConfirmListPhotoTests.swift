@@ -1,38 +1,14 @@
 import Foundation
 import Testing
-import TomiCore
 
-@testable import Tomi
+@testable import TomiCore
 
-/// What the cook confirms for tonight.
-@MainActor
-@Suite struct ConfirmListTests {
+/// Several fridge photos on one list: each adds what is new, and removing one takes away only what it alone showed.
+@Suite struct ConfirmListPhotoTests {
     let egg = NamedOption(id: "egg-test", name: "Egg")
-
-    @Test func aTypedIngredientIsAddedTicked() {
-        var list = ConfirmList()
-        list.add(egg)
-        #expect(list.confirmedIngredients == ["egg-test"])
-    }
-
-    @Test func addingAnIngredientTwiceTicksTheOneAlreadyThere() {
-        var list = ConfirmList(items: [ConfirmItem(ScanItem(label: "eggs", ingredient: egg, confidence: 0.1))])
-        #expect(list.confirmedIngredients.isEmpty)
-        list.add(egg)
-        #expect(list.items.count == 1)
-        #expect(list.confirmedIngredients == ["egg-test"])
-    }
-
-    @Test func somethingThatMatchedNoIngredientCannotBeTicked() {
-        let jar = ConfirmItem(ScanItem(label: "a jar", ingredient: nil, confidence: 1))
-        var list = ConfirmList(items: [jar])
-        list.toggle(jar.id)
-        #expect(!list.items[0].isTicked)
-        #expect(list.confirmedIngredients.isEmpty)
-    }
+    let butter = NamedOption(id: "butter-test", name: "Butter")
 
     @Test func anotherPhotoAddsWhatIsNewAndLeavesWhatIsThere() {
-        let butter = NamedOption(id: "butter-test", name: "Butter")
         let (first, second) = (UUID(), UUID())
         var list = ConfirmList()
         list.merge([seen("eggs", egg)], from: first)
@@ -50,7 +26,6 @@ import TomiCore
     }
 
     @Test func removingAPhotoKeepsWhatAnotherPhotoShowedOrTheCookTyped() {
-        let butter = NamedOption(id: "butter-test", name: "Butter")
         let (first, second) = (UUID(), UUID())
         var list = ConfirmList()
         list.merge([seen("eggs", egg)], from: first)
@@ -58,6 +33,25 @@ import TomiCore
         list.add(NamedOption(id: "typed-test", name: "Rice"))
         list.remove(photo: second)
         #expect(list.items.map(\.label) == ["eggs", "Rice"])
+    }
+
+    @Test func aFoodThePhotoShowedAndTheCookTypedStaysWhenThePhotoGoes() {
+        let photo = UUID()
+        var list = ConfirmList()
+        list.merge([seen("butter", butter)], from: photo)
+        list.add(butter)
+        list.remove(photo: photo)
+        #expect(list.items.map(\.label) == ["butter"])
+        #expect(list.confirmedIngredients == ["butter-test"])
+    }
+
+    @Test func aTypedFoodAPhotoThenShowsStaysWhenThePhotoGoes() {
+        let photo = UUID()
+        var list = ConfirmList()
+        list.add(butter)
+        list.merge([seen("butter", butter)], from: photo)
+        list.remove(photo: photo)
+        #expect(list.items.map(\.label) == ["Butter"])
     }
 
     private func seen(_ label: String, _ ingredient: NamedOption) -> ScanItem {

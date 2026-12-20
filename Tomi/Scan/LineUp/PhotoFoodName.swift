@@ -1,4 +1,5 @@
 import SwiftUI
+import TomiCore
 
 /// The number, as on the photo, and the food's name, with a word when Tomi is not sure.
 struct PhotoFoodName: View {

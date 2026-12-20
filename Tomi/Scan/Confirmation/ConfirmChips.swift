@@ -1,4 +1,5 @@
 import SwiftUI
+import TomiCore
 
 /// The items as chips: ticked ones on, the others off. With photos, only what the cook typed, since the photos'
 /// foods are numbered under each photo. What no recipe uses follows in one quiet line.

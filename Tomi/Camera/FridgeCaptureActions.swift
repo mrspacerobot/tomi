@@ -1,9 +1,8 @@
 import Foundation
 
-/// What happens with a fridge photo: JPEG bytes for the server, a photo that could not be read, or a camera the
-/// cook has turned off.
+/// What happens with a fridge photo: its JPEG bytes for the server, which may take a moment to arrive, and whether
+/// the cook has turned the camera off.
 struct FridgeCaptureActions {
-    let photo: (Data) -> Void
-    let failure: () -> Void
-    var cameraOff: () -> Void = {}
+    let photo: (@escaping PhotoArrival) -> Void
+    var cameraOff: (Bool) -> Void = { _ in }
 }

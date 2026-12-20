@@ -1,4 +1,5 @@
 import SwiftUI
+import TomiCore
 
 /// A round tick: filled when the cook has the food tonight, an empty ring when not.
 struct FoodTick: View {

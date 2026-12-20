@@ -1,18 +1,18 @@
 import Foundation
-import TomiCore
 
 /// One line of what the cook has tonight: something a photo showed or the cook typed.
-struct ConfirmItem: Identifiable, Equatable {
-    let id = UUID()
-    let label: String
+public struct ConfirmItem: Identifiable, Equatable, Sendable {
+    public let id = UUID()
+    public let label: String
     /// The ingredient of the server it is, or nil when it matched none and cannot be used.
-    let ingredient: NamedOption?
-    var isTicked: Bool
+    public let ingredient: NamedOption?
+    public internal(set) var isTicked: Bool
     /// The photos that showed it. It leaves the list when the last of them is removed, unless the cook typed it.
-    var photos: Set<UUID> = []
-    let isTyped: Bool
+    public internal(set) var photos: Set<UUID> = []
+    /// The cook typed it, before or after a photo showed it.
+    public internal(set) var isTyped: Bool
 
-    init(_ item: ScanItem, from photo: UUID? = nil) {
+    public init(_ item: ScanItem, from photo: UUID? = nil) {
         label = item.label
         ingredient = item.ingredient
         isTicked = item.startsTicked
@@ -23,7 +23,7 @@ struct ConfirmItem: Identifiable, Equatable {
     }
 
     /// A typed ingredient the cook chose, ticked.
-    init(typed ingredient: NamedOption) {
+    public init(typed ingredient: NamedOption) {
         label = ingredient.name
         self.ingredient = ingredient
         isTicked = true

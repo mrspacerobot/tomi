@@ -16,6 +16,8 @@ final class ScanModel {
     var selectedPhoto: FridgePhoto.ID?
     /// The cook refused the camera; only Settings can turn it on again.
     var isCameraOff = false
+    /// Photos chosen whose bytes have not arrived yet, such as one still in iCloud.
+    var arrivingPhotos = 0
     let api: any TomiAPI
     let profile: ProfileModel
 
@@ -32,8 +34,9 @@ final class ScanModel {
         return result.scanID
     }
 
+    /// A photo is on its way or being read. Tonight's menu waits for it.
     var isReading: Bool {
-        photos.contains { $0.reading == .reading }
+        arrivingPhotos > 0 || photos.contains { $0.reading == .reading }
     }
 
     var shownPhoto: FridgePhoto? {

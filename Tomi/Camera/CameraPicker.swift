@@ -1,9 +1,9 @@
 import SwiftUI
 import UIKit
 
-/// The phone's own camera, full screen. It hands back the photo taken, or nil when the cook cancels.
+/// The phone's own camera, full screen. It hands back the photo taken with its details, or nil when the cook cancels.
 struct CameraPicker: UIViewControllerRepresentable {
-    let onImage: (UIImage?) -> Void
+    let onShot: (CameraShot?) -> Void
 
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
@@ -15,20 +15,24 @@ struct CameraPicker: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
 
-    func makeCoordinator() -> Coordinator { Coordinator(onImage: onImage) }
+    func makeCoordinator() -> Coordinator { Coordinator(onShot: onShot) }
 
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let onImage: (UIImage?) -> Void
+        let onShot: (CameraShot?) -> Void
 
-        init(onImage: @escaping (UIImage?) -> Void) { self.onImage = onImage }
+        init(onShot: @escaping (CameraShot?) -> Void) { self.onShot = onShot }
 
         func imagePickerController(
             _ picker: UIImagePickerController,
             didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
         ) {
-            onImage(info[.originalImage] as? UIImage)
+            guard let image = info[.originalImage] as? UIImage else {
+                onShot(nil)
+                return
+            }
+            onShot(CameraShot(image: image, metadata: info[.mediaMetadata] as? [String: Any] ?? [:]))
         }
 
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { onImage(nil) }
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { onShot(nil) }
     }
 }

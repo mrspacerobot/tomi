@@ -16,7 +16,6 @@ struct ScanReadyView: View {
             }
             .padding(ShowSize.edge)
         }
-        .onAppear { model.isCameraOff = sources.camera == .device && CameraAccess.isTurnedOff }
     }
 }
 

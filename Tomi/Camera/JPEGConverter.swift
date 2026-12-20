@@ -10,14 +10,15 @@ nonisolated enum JPEGConverter {
     static let quality = 0.6
     static let largestBytes = 10_000_000
 
-    static func jpeg(from photo: Data) throws -> Data {
+    /// `taken` adds what the camera said beside the picture, in ImageIO's keys, to what the photo says itself.
+    static func jpeg(from photo: Data, adding taken: [String: Any] = [:]) throws -> Data {
         guard let source = CGImageSourceCreateWithData(photo as CFData, nil) else {
             throw JPEGConversionError.unreadable
         }
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbnailOptions) else {
             throw JPEGConversionError.unreadable
         }
-        let metadata = properties(of: source)
+        let metadata = properties(of: source, adding: taken)
         return try encoded(image, with: metadata)
     }
 

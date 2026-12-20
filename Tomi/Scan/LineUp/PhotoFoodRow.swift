@@ -1,4 +1,5 @@
 import SwiftUI
+import TomiCore
 
 /// One numbered food: its number and name find it on the photo, the tick says the cook has it tonight.
 struct PhotoFoodRow: View {
