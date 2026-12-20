@@ -1,10 +1,8 @@
 import Testing
-import TomiCore
 
-@testable import Tomi
+@testable import TomiCore
 
 /// What the photo showed that no ingredient of the server matched: named once, quietly, never counted.
-@MainActor
 @Suite struct ConfirmListUnusedTests {
     let egg = NamedOption(id: "egg-test", name: "Egg")
 

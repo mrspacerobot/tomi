@@ -31,6 +31,11 @@ nonisolated struct BackendLaunchOptions: Equatable {
     /// The fake server's suggestions carry a dish photo, served from the app bundle (`FakeDishPhoto`).
     static let fakeDishPhotosArgument = "--fake-dish-photos"
 
+    /// The fake camera takes the fixed photo at once.
+    static let fakeCameraArgument = "--fake-camera"
+    /// The fake camera is turned off, as after the cook refused it.
+    static let fakeCameraOffArgument = "--fake-camera-off"
+
     let fakeRejectsPassword: Bool
     let usesFake: Bool
     let showsAppleSignInButton: Bool
@@ -41,6 +46,8 @@ nonisolated struct BackendLaunchOptions: Equatable {
     let usesOtherAccount: Bool
     let savedUnlistedAvoid: Bool
     let quiz: FakeQuizOptions
+    /// The camera of a fake launch: none unless an argument asks for one, as on the simulator.
+    let fakeCamera: CameraSource
 
     init(arguments: [String]) {
         fakeRejectsPassword = arguments.contains(Self.fakeRejectsPasswordArgument)
@@ -52,5 +59,12 @@ nonisolated struct BackendLaunchOptions: Equatable {
         usesOtherAccount = arguments.contains(Self.fakeOtherAccountArgument)
         savedUnlistedAvoid = arguments.contains(Self.fakeUnlistedAvoidArgument)
         quiz = FakeQuizOptions(arguments: arguments)
+        fakeCamera = Self.camera(arguments)
+    }
+
+    private static func camera(_ arguments: [String]) -> CameraSource {
+        if arguments.contains(fakeCameraOffArgument) { return .turnedOff }
+        if arguments.contains(fakeCameraArgument) { return .fixed(PhotoSource.fakePhoto) }
+        return .unavailable
     }
 }

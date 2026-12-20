@@ -19,7 +19,7 @@ final class CookingIntroductionDismissalUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         app.buttons["home-scan"].tap()
         app.buttons["scan-pick-photo"].tap()
-        XCTAssertTrue(app.buttons["confirm-find"].waitForExistence(timeout: 5))
+        app.waitForTheLineUp()
         app.buttons["confirm-find"].tap()
     }
 

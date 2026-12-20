@@ -7,10 +7,29 @@ public struct ScanItem: Hashable, Codable, Sendable {
     public let ingredient: NamedOption?
     /// How sure the model was, from 0 to 1.
     public let confidence: Double
+    /// Where it is in the photo, or nil when the server did not say or said it in a shape that cannot be trusted.
+    public let box: PhotoBox?
 
-    public init(label: String, ingredient: NamedOption?, confidence: Double) {
+    public init(label: String, ingredient: NamedOption?, confidence: Double, box: PhotoBox? = nil) {
         self.label = label
         self.ingredient = ingredient
         self.confidence = confidence
+        self.box = box
+    }
+
+    /// A box that cannot be read, or lies outside the photo, is dropped; the food is kept.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        label = try container.decode(String.self, forKey: .label)
+        ingredient = try container.decodeIfPresent(NamedOption.self, forKey: .ingredient)
+        confidence = try container.decode(Double.self, forKey: .confidence)
+        box = Self.trusted(try? container.decodeIfPresent(PhotoBox.self, forKey: .box))
+    }
+
+    private static func trusted(_ box: PhotoBox?) -> PhotoBox? {
+        guard let box, box.isInsideThePhoto else {
+            return nil
+        }
+        return box
     }
 }

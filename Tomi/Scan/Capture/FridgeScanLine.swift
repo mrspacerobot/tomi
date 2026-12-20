@@ -28,7 +28,11 @@ struct FridgeScanLine: View {
 }
 
 #Preview {
-    if let photo = JPEGConverter.preview(from: PhotoSource.fakePhoto) {
-        FridgeMonitor(photo: photo, isReading: true)
-    }
+    PhotoDisplay(
+        photo: FridgePhoto(preview: FridgePhoto.preview.preview),
+        position: PhotoPosition(number: 1, total: 1),
+        focused: nil
+    )
+    .padding()
+    .background { ShowStage() }
 }

@@ -1,0 +1,127 @@
+[
+  {
+    "scanId": "fake-scan-1",
+    "kept": true,
+    "items": [
+      {
+        "label": "spinach",
+        "ingredient": {
+          "id": "spinach",
+          "name": "Spinach"
+        },
+        "confidence": 0.95,
+        "box": {
+          "x": 0.0,
+          "y": 0.16,
+          "width": 0.62,
+          "height": 0.32
+        }
+      },
+      {
+        "label": "onions",
+        "ingredient": {
+          "id": "onion",
+          "name": "Onion"
+        },
+        "confidence": 0.92,
+        "box": {
+          "x": 0.53,
+          "y": 0.31,
+          "width": 0.46,
+          "height": 0.17
+        }
+      },
+      {
+        "label": "eggs",
+        "ingredient": {
+          "id": "egg",
+          "name": "Egg"
+        },
+        "confidence": 0.9,
+        "box": {
+          "x": 0.01,
+          "y": 0.58,
+          "width": 0.52,
+          "height": 0.2
+        }
+      },
+      {
+        "label": "cherry tomatoes",
+        "ingredient": {
+          "id": "cherry-tomato",
+          "name": "Cherry Tomato"
+        },
+        "confidence": 0.5,
+        "box": {
+          "x": 0.52,
+          "y": 0.55,
+          "width": 0.46,
+          "height": 0.24
+        }
+      },
+      {
+        "label": "a jar of something",
+        "ingredient": null,
+        "confidence": 0.8
+      },
+      {
+        "label": "a squeezy bottle",
+        "ingredient": null,
+        "confidence": 0.8
+      },
+      {
+        "label": "a small tub",
+        "ingredient": null,
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "scanId": "fake-scan-2",
+    "kept": true,
+    "items": [
+      {
+        "label": "eggs",
+        "ingredient": {
+          "id": "egg",
+          "name": "Egg"
+        },
+        "confidence": 0.9,
+        "box": {
+          "x": 0.01,
+          "y": 0.58,
+          "width": 0.52,
+          "height": 0.2
+        }
+      },
+      {
+        "label": "garlic",
+        "ingredient": {
+          "id": "garlic",
+          "name": "Garlic"
+        },
+        "confidence": 0.9,
+        "box": {
+          "x": 0.05,
+          "y": 0.86,
+          "width": 0.4,
+          "height": 0.13
+        }
+      },
+      {
+        "label": "a lemon",
+        "ingredient": {
+          "id": "lemon",
+          "name": "Lemon"
+        },
+        "confidence": 0.9,
+        "box": {
+          "x": 0.52,
+          "y": 0.86,
+          "width": 0.4,
+          "height": 0.13
+        }
+      }
+    ]
+  }
+]

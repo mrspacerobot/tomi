@@ -34,7 +34,8 @@ final class ScanLineUpUITests: XCTestCase {
         app.buttons["home-scan"].tap()
         XCTAssertTrue(app.buttons["scan-pick-photo"].waitForExistence(timeout: 5))
         app.buttons["scan-pick-photo"].tap()
-        XCTAssertTrue(app.element("fridge-photo-preview").waitForExistence(timeout: 15))
+        app.waitForTheLineUp()
+        XCTAssertTrue(app.element("fridge-photo-preview").exists)
         return app
     }
 }

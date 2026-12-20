@@ -10,6 +10,8 @@ struct AppServices {
     let usesFakeSignInButton: Bool
     /// Where dish photos load from: the network in the app, the bundle in fake launches.
     var dishPhotos = DishPhotoLoader.live
+    /// The camera that takes the fridge photo: the phone's in the app, none or a fake in UI test launches.
+    var camera = CameraSource.unavailable
 
     /// Fakes over the given store, for previews and tests.
     static func fake(store: any ProgressStore, signedIn: Bool = false) -> AppServices {

@@ -12,6 +12,8 @@
 	<string>$(TOMI_SUPABASE_PUBLISHABLE_KEY)</string>
 	<key>TomiLocalAPIBaseURL</key>
 	<string>$(TOMI_LOCAL_API_BASE_URL)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Tomi uses the camera only when you tap to take a photo of your fridge, to spot what you have.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

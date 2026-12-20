@@ -25,7 +25,8 @@ extension AppServices {
             store: store,
             photos: .fixed(PhotoSource.fakePhoto),
             usesFakeSignInButton: !options.showsAppleSignInButton,
-            dishPhotos: .fake
+            dishPhotos: .fake,
+            camera: options.fakeCamera
         )
     }
 
@@ -70,7 +71,8 @@ extension AppServices {
             auth: backend.auth,
             store: store,
             photos: .photoLibrary,
-            usesFakeSignInButton: false
+            usesFakeSignInButton: false,
+            camera: .live
         )
     }
 

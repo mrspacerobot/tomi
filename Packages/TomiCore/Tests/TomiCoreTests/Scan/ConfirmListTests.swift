@@ -1,10 +1,8 @@
 import Testing
-import TomiCore
 
-@testable import Tomi
+@testable import TomiCore
 
-/// What the cook confirms for tonight.
-@MainActor
+/// What the cook confirms for tonight: ticking, unticking and typing.
 @Suite struct ConfirmListTests {
     let egg = NamedOption(id: "egg-test", name: "Egg")
 

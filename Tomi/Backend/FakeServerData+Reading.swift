@@ -13,6 +13,17 @@ nonisolated extension FakeServerData {
         }
     }
 
+    /// The scans the fake photo gets, in the answer a real server sends.
+    static func readScans() -> [ScanResult] {
+        do {
+            let data = try FakeFixtureFile.data(named: "fake-scans")
+            return try JSONDecoder().decode([ScanResult].self, from: data)
+        } catch {
+            logger.error("The fake scans could not be read: \(String(describing: error), privacy: .public)")
+            return []
+        }
+    }
+
     /// Each suggestion of the fixture as its own JSON, so the struct stays Sendable.
     static func readSuggestionFixtures() -> [Data] {
         do {
