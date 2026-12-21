@@ -23,7 +23,7 @@ struct CookingPlanPreview: View {
     @ViewBuilder private func destination(_ suggestion: Suggestion) -> some View {
         switch screen {
         case .detail:
-            SuggestionDetailView(suggestion: suggestion, options: LibraryOptions(), path: $path)
+            SuggestionDetailView(suggestion: suggestion, flow: .preview(), path: $path)
         case .lesson, .introduction:
             beforeTheCook(suggestion)
         case .preparation:

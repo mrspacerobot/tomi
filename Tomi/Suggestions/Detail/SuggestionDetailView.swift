@@ -7,13 +7,13 @@ import TomiCore
 /// by step, with its lesson first when it can be taught.
 struct SuggestionDetailView: View {
     let suggestion: Suggestion
-    let options: LibraryOptions
+    let flow: AppFlowModel
     @Binding var path: [HomeRoute]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ShowSize.rowGap) {
-                RecipeDetailHeader(suggestion: suggestion, options: options)
+                RecipeDetailHeader(suggestion: suggestion, options: flow.profile.listedOptions)
                 ShowCard { RecipeIngredients(suggestion: suggestion) }
                 RecipeChangesNote(changes: suggestion.changes)
                 ShowCard { RecipeMethod(steps: suggestion.recipe.steps) }
@@ -22,7 +22,7 @@ struct SuggestionDetailView: View {
         }
         .accessibilityIdentifier("suggestion-detail")
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .safeAreaInset(edge: .bottom) { SuggestionTeachingAction(suggestion: suggestion, path: $path) }
+        .safeAreaInset(edge: .bottom) { SuggestionTeachingAction(suggestion: suggestion, flow: flow, path: $path) }
         .background { ShowStage() }
     }
 }
