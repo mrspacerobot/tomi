@@ -39,7 +39,7 @@ final class CookingShowGuideUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["all-seasons-title"].waitForExistence(timeout: 5))
         capture("all-seasons-\(appearance)", in: app)
         visitEpisode(in: app, appearance: appearance)
-        app.buttons["seasons-back"].tap()
+        app.navigationBars.buttons.firstMatch.tap()
     }
 
     @MainActor private func visitEpisode(in app: XCUIApplication, appearance: String) {
@@ -47,7 +47,7 @@ final class CookingShowGuideUITests: XCTestCase {
         episode.tap()
         XCTAssertTrue(app.staticTexts["episode-title"].waitForExistence(timeout: 5))
         capture("episode-\(appearance)", in: app)
-        app.buttons["episode-back"].tap()
+        app.navigationBars.buttons.firstMatch.tap()
     }
 
     @MainActor private func captureConfirmation(in app: XCUIApplication, appearance: String) {
