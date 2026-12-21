@@ -18,12 +18,23 @@ import Testing
         #expect(Suggestion.sample(checked: CheckedRestrictions(diet: nil, avoid: [])).quiz(entryID: entryID) == nil)
     }
 
-    @Test func aChangedRecipeHasNoQuiz() throws {
-        let changed = TeachingJSON.liveSuggestion.replacingOccurrences(
+    /// The quiz is written for the technique, so a stand-in swap keeps it (#237).
+    @Test func aRecipeWithAStandInSwapKeepsItsQuiz() throws {
+        let swapped = TeachingJSON.liveSuggestion.replacingOccurrences(
             of: #""swaps": []"#,
             with: "\"swaps\": [\(GraphJSON.swap)]"
         )
-        let suggestion = try ServerJSON.decode(Suggestion.self, from: changed)
+        let suggestion = try ServerJSON.decode(Suggestion.self, from: swapped)
+        #expect(suggestion.canOfferTeaching)
+        #expect(suggestion.quiz(entryID: entryID) != nil)
+    }
+
+    @Test func aRecipeWithALeftOutPartHasNoQuiz() throws {
+        let shorter = TeachingJSON.liveSuggestion.replacingOccurrences(
+            of: #""leftOut": []"#,
+            with: "\"leftOut\": [\(GraphJSON.leftOut)]"
+        )
+        let suggestion = try ServerJSON.decode(Suggestion.self, from: shorter)
         #expect(!suggestion.canOfferTeaching)
         #expect(suggestion.quiz(entryID: entryID) == nil)
     }

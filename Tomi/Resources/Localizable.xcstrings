@@ -3193,6 +3193,18 @@
         }
       }
     },
+    "cooking.dish.open": {
+      "comment": "Button on a recipe detail screen for a dish without a technique lesson: opens its preparation checklist, then the guided steps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's cook it"
+          }
+        }
+      }
+    },
     "cooking.introduction.title": {
       "comment": "Navigation title for the cooking introduction screen.",
       "extractionState": "manual",

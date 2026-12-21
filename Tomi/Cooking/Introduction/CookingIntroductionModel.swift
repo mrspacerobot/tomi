@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import TomiCore
 
-/// Rechecks the latest server profile before preparation can begin.
+/// Rechecks the latest server profile before the steps begin, for every dish, taught or not.
 @MainActor @Observable
 final class CookingIntroductionModel {
     let suggestion: Suggestion
@@ -16,7 +16,6 @@ final class CookingIntroductionModel {
     }
 
     func prepare() async -> CookingIntroductionStartResult {
-        guard suggestion.canOfferTeaching else { return .unavailable }
         isRefreshingProfile = true
         defer { isRefreshingProfile = false }
         do {

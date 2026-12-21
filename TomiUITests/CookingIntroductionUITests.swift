@@ -59,24 +59,34 @@ final class CookingIntroductionUITests: XCTestCase {
     }
 
     @MainActor
-    func testRecipeDetailOffersNoIntroductionWhenTeachingIsUnavailable() {
-        showUnavailableTeaching(extra: [], screenshot: "teaching-unavailable-light")
+    func testADishWithoutTeachingIsCookedFromItsPreparation() {
+        cookWithoutTeaching(extra: [], screenshot: "cook-without-teaching-light")
     }
 
     @MainActor
-    func testRecipeDetailOffersNoIntroductionWhenTeachingIsUnavailableInDarkAppearance() {
-        showUnavailableTeaching(extra: ["--appearance-dark"], screenshot: "teaching-unavailable-dark")
+    func testADishWithoutTeachingIsCookedFromItsPreparationInDarkAppearance() {
+        cookWithoutTeaching(extra: ["--appearance-dark"], screenshot: "cook-without-teaching-dark")
     }
 }
 
 extension CookingIntroductionUITests {
-    @MainActor private func showUnavailableTeaching(extra: [String], screenshot: String) {
+    /// The fake menu's dishes come without teaching: "Let's cook it" opens the preparation, then the steps.
+    @MainActor private func cookWithoutTeaching(extra: [String], screenshot: String) {
         let app = XCUIApplication.launched(XCUIApplication.returningCook + ["--store-in-memory"] + extra)
         enterCookingMenu(app)
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'suggestion-open-'")).firstMatch.tap()
         XCTAssertTrue(app.element("suggestion-detail").waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["cooking-introduction-open"].exists)
+        XCTAssertEqual(app.buttons["cooking-introduction-open"].label, "Let's cook it")
         attachScreenshot(of: app, named: screenshot)
+        beginFromThePreparation(app, screenshot: screenshot + "-preparation")
+    }
+
+    @MainActor private func beginFromThePreparation(_ app: XCUIApplication, screenshot: String) {
+        app.buttons["cooking-introduction-open"].tap()
+        XCTAssertTrue(app.buttons["cooking-steps-begin"].waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: screenshot)
+        app.buttons["cooking-steps-begin"].tap()
+        XCTAssertTrue(app.element("cooking-steps").waitForExistence(timeout: 5))
     }
 
     @MainActor private func refuseStart(_ app: XCUIApplication, screenshot: String) {
