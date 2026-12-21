@@ -10,7 +10,7 @@ struct SettingsQuestionForm: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
-                SettingsEditHeader(back: { dismiss() })
+                ShowLowerThird(title: .guideSettings)
                 QuestionView(question: question, draft: draft)
                 if let problem = saver.problem {
                     ProblemView(problem: problem)
@@ -19,7 +19,6 @@ struct SettingsQuestionForm: View {
             }
             .padding(ShowSize.edge)
         }
-        .toolbarVisibility(.hidden, for: .navigationBar)
         .background { ShowStage() }
         .confirmRestrictionRemoval(isPresented: $saver.isConfirming) { save(confirmed: true) }
     }
